@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { ButtonLink } from "./Button";
 import { Container } from "./Container";
 
@@ -8,9 +9,10 @@ type Props = {
   claim?: string;
   lead?: ReactNode;
   ctas?: Array<{ href: string; label: string; variant?: "primary" | "secondary" | "ghost" | "subtle" }>;
+  textLink?: { href: string; label: string };
 };
 
-export function Hero({ eyebrow, titel, claim, lead, ctas }: Props) {
+export function Hero({ eyebrow, titel, claim, lead, ctas, textLink }: Props) {
   return (
     <section
       aria-labelledby="hero-titel"
@@ -80,6 +82,14 @@ export function Hero({ eyebrow, titel, claim, lead, ctas }: Props) {
                 </ButtonLink>
               ))}
             </div>
+          ) : null}
+          {textLink ? (
+            <Link
+              href={textLink.href}
+              className="mt-5 inline-flex text-sm font-semibold text-[color:var(--color-primary)] underline underline-offset-4"
+            >
+              {textLink.label}
+            </Link>
           ) : null}
         </div>
       </Container>

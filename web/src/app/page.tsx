@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { Hero } from "@/components/Hero";
-import { PartnerLogoBar } from "@/components/PartnerLogoBar";
-import { SectionHeader } from "@/components/SectionHeader";
+import { TermineReihen } from "@/components/TermineReihen";
+import { getTerminReihen } from "@/lib/termineMarkdown";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,21 +12,310 @@ export const metadata: Metadata = {
 };
 
 const KERNINHALTE = [
-  ["Mehrtägigkeit", "Dialog braucht Zeit. Deshalb finden Werkstätten über mehrere Tage statt."],
-  ["Interreligiöse Zimmer", "In einem vertrauensvollen Rahmen tauschen sich die Teilnehmenden auch außerhalb des Seminarraums über Glaubenserfahrungen aus."],
-  ["Sichtbare religiöse und spirituelle Praxis", "Gebet, Stille, Besinnung, Rituale, Speiseregeln und religiöse Alltagspraktiken werden sichtbar praktiziert."],
+  {
+    titel: "Mehrtägigkeit",
+    text: "Dialog braucht Zeit. Deshalb finden Werkstätten über mehrere Tage statt.",
+  },
+  {
+    titel: "Interreligiöse Zimmer",
+    text: "In einem vertrauensvollen Rahmen tauschen sich die Teilnehmenden auch außerhalb des Seminarraums über Glaubenserfahrungen aus.",
+  },
+  {
+    titel: "Sichtbare religiöse und spirituelle Praxis",
+    text: "Gebet, Stille, Besinnung, Rituale, Speiseregeln und religiöse Alltagspraktiken werden sichtbar praktiziert.",
+  },
+];
+
+const FAQ = [
+  {
+    frage: "Warum heißt das Format „Werkstatt“?",
+    antwort: (
+      <>
+        Der Name ist bei uns Programm: In einer Werkstatt wird gemeinsam gearbeitet,
+        ausprobiert und gestaltet. Am letzten Tag stellen wir in einem eigenen
+        „Werkstattprodukt“ vor, was wir erarbeitet haben. Der Weg dorthin ist aber das
+        eigentliche Herzstück. Es geht nicht um ein perfektes Endergebnis, sondern um
+        den kreativen und bereichernden Prozess in einer interreligiösen Gruppe.
+      </>
+    ),
+  },
+  {
+    frage: "Wie wird das Gelingen des Dialogs gewährleistet?",
+    antwort: (
+      <>
+        Ausgehend von unseren Erfahrungen im interreligiösen Dialog haben wir ein
+        Regelwerk erarbeitet.
+        <p className="mt-3">
+          <Link href="/regelwerk">Zum Regelwerk</Link>
+        </p>
+      </>
+    ),
+  },
+  {
+    frage: "Muss ich besonders religiös sein oder viel über meinen eigenen Glauben wissen?",
+    antwort: (
+      <>
+        Nein, überhaupt nicht. Niemand muss bei uns ein Theologiestudium absolviert
+        haben oder als Experte für die eigene Religion auftreten. Du sprichst immer nur
+        aus deiner persönlichen Perspektive mit all deinen Fragen, Erfahrungen und
+        Gedanken. Es gibt keinen Druck, eine ganze Glaubensgemeinschaft vertreten zu
+        müssen.
+      </>
+    ),
+  },
+  {
+    frage: "Welche Religionen/Konfessionen sind beteiligt?",
+    antwort: (
+      <>
+        <p>
+          Unsere Werkstätten werden von evangelischer, katholischer und muslimischer
+          Seite veranstaltet. Willkommen sind aber Menschen aller dialogoffenen
+          Weltanschauungen.
+        </p>
+        <p className="mt-3">
+          In unseren Werkstätten kommen Vertreterinnen und Vertreter aus dem
+          Christentum (evangelisch und römisch-katholisch) sowie dem Islam zusammen. Wir
+          freuen uns über diese Vielfalt und den gegenseitigen Austausch.
+        </p>
+      </>
+    ),
+  },
+  {
+    frage: "Kann ich auch teilnehmen, wenn ich keiner Gemeinde angehöre?",
+    antwort:
+      "Ja, die Teilnahme setzt keine Mitgliedschaft in einer Kirche, Moschee oder spezifischen Gemeinde voraus. Jede und jeder Interessierte ist herzlich willkommen.",
+  },
+  {
+    frage: "Welche Verpflegung gibt es?",
+    antwort:
+      "Für das leibliche Wohl sorgen wir natürlich. Die Verpflegung ist in der Regel vegetarisch oder pescetarisch, sodass für alle etwas dabei ist. Falls du Lebensmittelunverträglichkeiten oder spezielle Ernährungswünsche hast, gib uns einfach vorher Bescheid – wir finden eine Lösung.",
+  },
+  {
+    frage: "Was kostet eine Teilnahme?",
+    antwort:
+      "Der genaue Beitrag hängt von der jeweiligen Veranstaltung ab. In der Regel liegt der Teilnehmendenbeitrag bei etwa 30 Euro pro Person.",
+  },
+  {
+    frage: "Wie kann ich mich anmelden?",
+    antwort: (
+      <>
+        Die Anmeldung ist ganz unkompliziert: Nutze einfach unser Kontaktformular, um
+        deinen Platz zu sichern.
+        <p className="mt-3">
+          <Link href="/kontakt?weg=teilnehmen">Zum Kontaktformular</Link>
+        </p>
+      </>
+    ),
+  },
+  {
+    frage: "Bekomme ich eine Teilnahmebestätigung oder ein Teilnahmezertifikat?",
+    antwort:
+      "Ja, sehr gerne stellen wir dir nach der Teilnahme eine entsprechende Bestätigung bzw. ein Zertifikat aus.",
+  },
 ];
 
 export default function Home() {
-  return <>
-    <Hero titel="Interreligiöse Werkstatt" claim={SITE.claim} lead={<><p>Die Interreligiöse Werkstatt ist ein Bildungsformat vom Forum Dialog e.V. für junge Menschen mit evangelischen, katholischen oder muslimischen Hintergründen. Gleichzeitig sind alle interessierten Menschen mit einer dialogoffenen Weltanschauung willkommen.</p><p>Im Mittelpunkt steht eine mehrtägige Exkursion. Das Ziel hierbei ist das gegenseitige Kennenlernen, wertschätzende Gespräche im geschützten Raum, das Teilen von Mahlzeiten und Zimmern sowie die Arbeit an einem interreligiös-kreativen Projekt, bei dem der Dialog greifbar wird.</p></>} ctas={[{ href: "/aktuell#teilnehmen", label: "Werkstatt teilnehmen", variant: "primary" }, { href: "/aktuell#mitplanen", label: "Werkstatt mitplanen", variant: "secondary" }]} />
-    <Container as="section" padding="lg" ariaLabelledby="konzept-titel">
-      <SectionHeader id="konzept-titel" eyebrow="Konzept" titel="Das Konzept" lead="Dialog entsteht in der persönlichen Begegnung." />
-      <div className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]"><p>Durch Menschen, ihren Alltag und ihre gelebte Spiritualität lernen wir Religionen kennen. Interreligiöser Dialog entwickelt sich dort, wo Menschen einander in und mit ihrer religiösen Identität wahrnehmen.</p><p>Im Rahmen der Interreligiösen Werkstatt kommt es zu Begegnungen, die einen authentischen Austausch ermöglichen. Die Einzigartigkeit der eigenen Perspektive soll dabei erkundet und greifbar gemacht werden. Dialog ist dann die Erfahrung, das Eigene im Anderen zu erkennen.</p></div>
-    </Container>
-    <section className="border-y border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)]"><Container padding="lg"><SectionHeader eyebrow="Format" titel="Das Format" lead="Die Interreligiöse Werkstatt führt Gruppen verschiedener Institutionen und/oder Glaubensrichtungen zusammen. Sie bildet den Höhepunkt des Projektes im Anschluss an die vorbereitenden Workshops." /><div className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]"><p>Teilnehmende verbringen mehrere Tage miteinander, teilen Alltagssituationen, erleben religiöse und spirituelle Praxis nebeneinander und kommen über Glauben, Weltanschauung, Werte und gesellschaftliche Verantwortung ins Gespräch.</p><p>Das Format schafft Nähe, ohne Unterschiede aufzulösen. Was vorher abstrakt war, wird konkret. In einem geschützten Rahmen kann jeder Teilnehmende offen seine eigene Perspektive einbringen.</p></div></Container></section>
-    <Container as="section" padding="lg" ariaLabelledby="kern-titel"><SectionHeader id="kern-titel" eyebrow="Kern des Formats" titel="Die drei Kerninhalte des Formats" /><ul className="mt-10 grid gap-6 md:grid-cols-3">{KERNINHALTE.map(([titel, text]) => <li key={titel} className="rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-6"><h3 className="text-lg font-bold text-[color:var(--color-ink)]">{titel}</h3><p className="mt-3 text-[color:var(--color-ink-soft)]">{text}</p></li>)}</ul></Container>
-    <PartnerLogoBar />
-    <Container padding="md"><div className="rounded-3xl bg-[color:var(--color-primary)] p-8 text-white"><h2 className="text-3xl font-bold">Mehr über die Begegnung</h2><p className="mt-3 max-w-2xl text-white/85">Die grundlegende Struktur und ein möglicher Ablauf werden auf der Seite Begegnung beschrieben.</p><Link href="/begegnung" className="mt-6 inline-flex rounded-full bg-white px-5 py-3 font-bold text-[color:var(--color-primary)] no-underline">Begegnung kennenlernen</Link></div></Container>
-  </>;
+  const reihen = getTerminReihen();
+
+  return (
+    <>
+      <Hero
+        titel="Interreligiöse Werkstatt"
+        claim="Lernen durch Begegnung"
+        lead={
+          <>
+            <p>
+              Die Interreligiöse Werkstatt ist ein Bildungsformat von Forum Dialog e.V.
+              für junge Menschen mit evangelischen, katholischen oder muslimischen
+              Hintergründen. Gleichzeitig sind alle interessierten Menschen mit einer
+              dialogoffenen Weltanschauung willkommen.
+            </p>
+            <p>
+              Im Mittelpunkt steht eine mehrtägige Exkursion. Das Ziel hierbei ist das
+              gegenseitige Kennenlernen, wertschätzende Gespräche im geschützten Raum,
+              das Teilen von Mahlzeiten und Zimmern sowie die Arbeit an einem
+              interreligiös-kreativen Projekt, bei dem der Dialog greifbar wird.
+            </p>
+          </>
+        }
+        ctas={[
+          {
+            href: "#aktuelle-termine",
+            label: "Termine & Teilnahme",
+            variant: "secondary",
+          },
+          {
+            href: "/werkstatt-planen",
+            label: "Werkstatt planen",
+            variant: "ghost",
+          },
+        ]}
+        textLink={{ href: "#konzept", label: "Mehr über das Format" }}
+      />
+
+      <section aria-labelledby="traeger-titel">
+        <Container padding="md">
+          <h2
+            id="traeger-titel"
+            className="eyebrow text-center"
+          >
+            Träger
+          </h2>
+          <p className="mt-4 text-center text-2xl font-bold text-[color:var(--color-ink)]">
+            Forum Dialog e.V.
+          </p>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="kooperationspartner-titel"
+        className="border-y border-[color:var(--color-line)]/70 bg-[color:var(--color-surface)]"
+      >
+        <Container padding="md">
+          <h2 id="kooperationspartner-titel" className="eyebrow text-center">
+            Kooperationspartner
+          </h2>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            {["EKBO", "Erzbistum Berlin", "House of One (HoO)"].map((partner) => (
+              <li
+                key={partner}
+                className="flex min-h-20 min-w-44 items-center justify-center rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-bg)] px-6 py-4 text-center font-semibold text-[color:var(--color-ink)]"
+              >
+                {partner}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <TermineReihen reihen={reihen} />
+
+      <section id="konzept" aria-labelledby="konzept-titel">
+        <Container padding="lg">
+          <h2
+            id="konzept-titel"
+            className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+          >
+            Das Konzept
+          </h2>
+          <p className="script-claim mt-4 text-2xl text-[color:var(--color-primary)]">
+            Dialog entsteht in der persönlichen Begegnung
+          </p>
+          <div className="mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">
+            <p>
+              Durch Menschen, ihren Alltag und ihre gelebte Spiritualität lernen wir
+              Religionen kennen. Interreligiöser Dialog entwickelt sich dort, wo
+              Menschen einander in und mit ihrer religiösen Identität wahrnehmen.
+            </p>
+            <p>
+              Im Rahmen der Interreligiösen Werkstatt kommt es zu Begegnungen, die
+              einen authentischen Austausch ermöglichen. Die Einzigartigkeit der
+              eigenen Perspektive soll dabei erkundet und greifbar gemacht werden.
+              Dialog ist dann die Erfahrung, das Eigene im Anderen zu erkennen.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="kerninhalte-titel"
+        className="border-y border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)]"
+      >
+        <Container padding="lg">
+          <h2
+            id="kerninhalte-titel"
+            className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+          >
+            Die Kerninhalte
+          </h2>
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+            {KERNINHALTE.map(({ titel, text }) => (
+              <li
+                key={titel}
+                className="rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-6"
+              >
+                <h3 className="text-lg font-bold text-[color:var(--color-ink)]">
+                  {titel}
+                </h3>
+                <p className="mt-3 leading-relaxed text-[color:var(--color-ink-soft)]">
+                  {text}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="format-titel">
+        <Container padding="lg">
+          <h2
+            id="format-titel"
+            className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+          >
+            Das Format
+          </h2>
+          <p className="mt-4 max-w-4xl text-lg font-semibold leading-relaxed text-[color:var(--color-primary)]">
+            Die Interreligiöse Werkstatt führt Gruppen verschiedener Institutionen und
+            Glaubensrichtungen zusammen. Sie bildet den Höhepunkt des Projektes im
+            Anschluss an die vorbereitenden Workshops.
+          </p>
+          <div className="mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">
+            <p>
+              Teilnehmende verbringen mehrere Tage miteinander, teilen
+              Alltagssituationen, erleben religiöse und spirituelle Praxis nebeneinander
+              und kommen über Glauben, Weltanschauung, Werte und gesellschaftliche
+              Verantwortung ins Gespräch.
+            </p>
+            <p>
+              Das Format schafft Nähe, ohne Unterschiede aufzulösen. Was vorher
+              abstrakt war, wird konkret. In einem geschützten Rahmen kann jeder
+              Teilnehmende offen seine eigene Perspektive einbringen.
+            </p>
+            <p>
+              Die Interreligiöse Werkstatt steht dabei in der Tradition der
+              interreligiösen Bildung. Diese versucht sie zu vertiefen und stellt
+              gleichsam Ansätze der Erfahrungs- und Erlebnispädagogik in den
+              Vordergrund. Die Interreligiöse Werkstatt begreift Begegnung als Form von
+              Bildung.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        aria-labelledby="faq-titel"
+        className="border-t border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)]"
+      >
+        <Container padding="lg">
+          <h2
+            id="faq-titel"
+            className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+          >
+            FAQ
+          </h2>
+          <div className="mt-8 space-y-3">
+            {FAQ.map(({ frage, antwort }) => (
+              <details
+                key={frage}
+                className="group rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] transition-colors open:border-[color:var(--color-primary)]/30"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-[color:var(--color-ink)] [&::-webkit-details-marker]:hidden">
+                  {frage}
+                  <span
+                    aria-hidden="true"
+                    className="text-[color:var(--color-ink-muted)] transition-transform group-open:rotate-180"
+                  >
+                    ▾
+                  </span>
+                </summary>
+                <div className="border-t border-[color:var(--color-line)]/70 px-5 py-5 leading-relaxed text-[color:var(--color-ink-soft)]">
+                  {typeof antwort === "string" ? <p>{antwort}</p> : antwort}
+                </div>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
+  );
 }
