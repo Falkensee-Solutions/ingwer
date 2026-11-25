@@ -1,17 +1,30 @@
 "use client";
 
-import { useState } from "react";
-import { buildMailto, type MailtoFields } from "@/lib/mailto";
+import { useEffect, useState } from "react";
+import { buildMailto, type MailtoFields, type KontaktWeg } from "@/lib/mailto";
 import { FORMATE } from "@/data/formate";
 
-const FORMAT_OPTIONS = [
-  { value: "", label: "Bitte wählen …" },
-  ...FORMATE.map((f) => ({ value: f.titel, label: f.titel })),
-  { value: "Andere / noch unklar", label: "Andere / noch unklar" },
+const WEGE: Array<{ value: KontaktWeg; label: string }> = [
+  { value: "teilnehmen", label: "Ich möchte teilnehmen" },
+  { value: "institution", label: "Wir sind eine Institution" },
+  { value: "frage", label: "Ich habe eine allgemeine Frage" },
 ];
 
-export function KontaktFormular() {
+export function KontaktFormular({ termine }: { termine: string[] }) {
+  const [weg, setWeg] = useState<KontaktWeg>("institution");
   const [form, setForm] = useState<MailtoFields>({});
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wegParam = params.get("weg");
+    if (wegParam === "teilnehmen" || wegParam === "institution" || wegParam === "frage") {
+      setWeg(wegParam);
+    }
+    const terminParam = params.get("termin");
+    if (terminParam && termine.includes(terminParam)) {
+      setForm((f) => ({ ...f, termin: terminParam }));
+    }
+  }, [termine]);
 
   function update<K extends keyof MailtoFields>(key: K, value: MailtoFields[K]) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -19,131 +32,141 @@ export function KontaktFormular() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const href = buildMailto(form);
-    window.location.href = href;
+    window.location.href = buildMailto(weg, form);
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-      <Field
-        id="institution"
-        label="Institution"
-        required
-        value={form.institution ?? ""}
-        onChange={(v) => update("institution", v)}
-      />
-      <Field
-        id="ansprechperson"
-        label="Ansprechperson"
-        value={form.ansprechperson ?? ""}
-        onChange={(v) => update("ansprechperson", v)}
-      />
-      <Field
-        id="email"
-        label="Ihre E-Mail-Adresse (optional)"
-        type="email"
-        value={form.email ?? ""}
-        onChange={(v) => update("email", v)}
-        hint="Wird nur in die E-Mail eingetragen, nicht gespeichert."
-      />
+    <div>
+      <fieldset>
+        <legend className="text-lg font-bold">Worum geht es?</legend>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {WEGE.map((option) => {
+            const aktiv = weg === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={aktiv}
+                onClick={() => setWeg(option.value)}
+                className={`rounded-xl border px-5 py-4 text-left text-base font-semibold transition-colors ${
+                  aktiv
+                    ? "border-[color:var(--color-primary)] bg-[color:var(--color-primary-soft)] text-[color:var(--color-primary-ink)]"
+                    : "border-[color:var(--color-line)] bg-[color:var(--color-surface)] text-[color:var(--color-ink)] hover:border-[color:var(--color-primary)]"
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
 
-      <label className="block">
-        <span className="mb-1.5 block text-sm font-semibold text-[color:var(--color-ink)]">
-          Gewünschtes Format
-        </span>
-        <select
-          value={form.format ?? ""}
-          onChange={(e) => update("format", e.target.value)}
-          className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5 text-base transition-colors hover:border-[color:var(--color-ink-muted)]/40 focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[color:var(--color-primary-soft)]"
-        >
-          {FORMAT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+        {weg === "teilnehmen" ? (
+          <>
+            <Field id="name" label="Name" required value={form.name ?? ""} onChange={(v) => update("name", v)} />
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold">Gewünschter Termin</span>
+              <select
+                value={form.termin ?? ""}
+                onChange={(e) => update("termin", e.target.value)}
+                className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5"
+              >
+                <option value="">Bitte wählen …</option>
+                {termine.map((termin) => <option key={termin} value={termin}>{termin}</option>)}
+              </select>
+            </label>
+            <Field id="telefon" label="Telefon (optional)" value={form.telefon ?? ""} onChange={(v) => update("telefon", v)} />
+            <Textarea id="ernaehrung" label="Ernährungswünsche oder Unverträglichkeiten (optional)" value={form.ernaehrung ?? ""} onChange={(v) => update("ernaehrung", v)} />
+            <Textarea id="nachricht" label="Nachricht (optional)" value={form.nachricht ?? ""} onChange={(v) => update("nachricht", v)} />
+          </>
+        ) : null}
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field
-          id="zeitraum"
-          label="Ungefährer Zeitraum"
-          value={form.zeitraum ?? ""}
-          onChange={(v) => update("zeitraum", v)}
-          placeholder="z. B. Herbst 2027"
-        />
-        <Field
-          id="personenzahl"
-          label="Anzahl Teilnehmende"
-          value={form.personenzahl ?? ""}
-          onChange={(v) => update("personenzahl", v)}
-          placeholder="z. B. 20"
-        />
-      </div>
+        {weg === "institution" ? (
+          <>
+            <Field id="institution" label="Institution" required value={form.institution ?? ""} onChange={(v) => update("institution", v)} />
+            <Field id="ansprechperson" label="Ansprechperson" value={form.ansprechperson ?? ""} onChange={(v) => update("ansprechperson", v)} />
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold">Gewünschtes Format</span>
+              <select
+                value={form.format ?? ""}
+                onChange={(e) => update("format", e.target.value)}
+                className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5"
+              >
+                <option value="">Bitte wählen …</option>
+                {FORMATE.map((format) => <option key={format.titel} value={format.titel}>{format.titel}</option>)}
+                <option value="Andere / noch unklar">Andere / noch unklar</option>
+              </select>
+            </label>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field id="zeitraum" label="Ungefährer Zeitraum" placeholder="zum Beispiel Herbst 2027" value={form.zeitraum ?? ""} onChange={(v) => update("zeitraum", v)} />
+              <Field id="personenzahl" label="Anzahl Teilnehmende" placeholder="zum Beispiel 20" value={form.personenzahl ?? ""} onChange={(v) => update("personenzahl", v)} />
+            </div>
+            <Textarea id="anliegen" label="Anliegen" value={form.anliegen ?? ""} onChange={(v) => update("anliegen", v)} />
+          </>
+        ) : null}
 
-      <label className="block">
-        <span className="mb-1.5 block text-sm font-semibold text-[color:var(--color-ink)]">
-          Anliegen
-        </span>
-        <textarea
-          value={form.anliegen ?? ""}
-          onChange={(e) => update("anliegen", e.target.value)}
-          rows={6}
-          className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5 text-base transition-colors hover:border-[color:var(--color-ink-muted)]/40 focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[color:var(--color-primary-soft)]"
-          placeholder="Worum geht es? Welche Rahmenbedingungen sind wichtig?"
-        />
-      </label>
+        {weg === "frage" ? (
+          <>
+            <Field id="name" label="Name" value={form.name ?? ""} onChange={(v) => update("name", v)} />
+            <Textarea id="nachricht" label="Nachricht" required value={form.nachricht ?? ""} onChange={(v) => update("nachricht", v)} />
+          </>
+        ) : null}
 
-      <div className="flex flex-wrap items-center gap-3 pt-2">
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center rounded-md bg-[color:var(--color-primary)] px-6 py-3 text-base font-semibold text-white hover:bg-[color:var(--color-primary-hover)]"
-        >
+        <button type="submit" className="inline-flex items-center justify-center rounded-md bg-[color:var(--color-primary)] px-6 py-3 font-semibold text-white hover:bg-[color:var(--color-primary-hover)]">
           E-Mail-Entwurf öffnen
         </button>
-        <p className="text-sm text-[color:var(--color-ink-muted)]">
-          Es werden keine Daten auf dieser Website gespeichert.
-        </p>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
 
-function Field({
-  id,
-  label,
-  value,
-  onChange,
-  type = "text",
-  required = false,
-  placeholder,
-  hint,
-}: {
+function Field({ id, label, required = false, placeholder, value, onChange }: {
   id: string;
   label: string;
-  value: string;
-  onChange: (v: string) => void;
-  type?: "text" | "email";
   required?: boolean;
   placeholder?: string;
-  hint?: string;
+  value: string;
+  onChange: (value: string) => void;
 }) {
   return (
     <label htmlFor={id} className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-[color:var(--color-ink)]">
-        {label}
-        {required ? <span aria-hidden="true" className="ml-1 text-[color:var(--color-accent-hover)]">*</span> : null}
+      <span className="mb-1.5 block text-sm font-semibold">
+        {label}{required ? <span aria-hidden="true" className="ml-1 text-[color:var(--color-accent-hover)]">*</span> : null}
       </span>
       <input
         id={id}
-        type={type}
-        value={value}
+        type="text"
         required={required}
         placeholder={placeholder}
+        value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5 text-base transition-colors hover:border-[color:var(--color-ink-muted)]/40 focus:border-[color:var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[color:var(--color-primary-soft)]"
+        className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5"
       />
-      {hint ? <span className="mt-1 block text-xs text-[color:var(--color-ink-muted)]">{hint}</span> : null}
+    </label>
+  );
+}
+
+function Textarea({ id, label, required = false, value, onChange }: {
+  id: string;
+  label: string;
+  required?: boolean;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label htmlFor={id} className="block">
+      <span className="mb-1.5 block text-sm font-semibold">
+        {label}{required ? <span aria-hidden="true" className="ml-1 text-[color:var(--color-accent-hover)]">*</span> : null}
+      </span>
+      <textarea
+        id={id}
+        required={required}
+        rows={6}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full rounded-lg border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-3.5 py-2.5"
+      />
     </label>
   );
 }

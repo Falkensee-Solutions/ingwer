@@ -1,43 +1,56 @@
 export const KONTAKT_EMAIL = "werkstatt@forumdialog.org";
 
+export type KontaktWeg = "teilnehmen" | "institution" | "frage";
+
 export type MailtoFields = {
+  name?: string;
+  termin?: string;
+  telefon?: string;
+  ernaehrung?: string;
+  nachricht?: string;
   institution?: string;
   ansprechperson?: string;
-  email?: string;
   format?: string;
   zeitraum?: string;
   personenzahl?: string;
   anliegen?: string;
 };
 
-/**
- * Builds a mailto: URL with prefilled subject and body.
- * All inputs are URL-encoded so the user's mail client receives clean text.
- */
-export function buildMailto(fields: MailtoFields): string {
-  const subject = fields.institution
-    ? `Anfrage Interreligiöse Werkstatt – ${fields.institution}`
-    : "Anfrage Interreligiöse Werkstatt";
+export function buildMailto(weg: KontaktWeg, fields: MailtoFields): string;
+export function buildMailto(fields: MailtoFields): string;
+export function buildMailto(wegOrFields: KontaktWeg | MailtoFields, fieldsArg?: MailtoFields): string {
+  const weg: KontaktWeg = typeof wegOrFields === "string" ? wegOrFields : "institution";
+  const fields = typeof wegOrFields === "string" ? (fieldsArg ?? {}) : wegOrFields;
+  let subject: string;
+  let lines: Array<string | null>;
 
-  const lines = [
-    "Sehr geehrtes Team der Interreligiösen Werkstatt,",
-    "",
-    "ich möchte folgende Anfrage stellen:",
-    "",
-    fields.institution ? `Institution: ${fields.institution}` : null,
-    fields.ansprechperson ? `Ansprechperson: ${fields.ansprechperson}` : null,
-    fields.email ? `E-Mail: ${fields.email}` : null,
-    fields.format ? `Gewünschtes Format: ${fields.format}` : null,
-    fields.zeitraum ? `Zeitraum: ${fields.zeitraum}` : null,
-    fields.personenzahl ? `Personenzahl: ${fields.personenzahl}` : null,
-    "",
-    fields.anliegen ? "Anliegen:" : null,
-    fields.anliegen ?? null,
-    "",
-    "Mit freundlichen Grüßen",
-  ].filter((line) => line !== null);
+  if (weg === "teilnehmen") {
+    subject = `Anmeldung: ${fields.termin ?? ""}`;
+    lines = [
+      fields.name ? `Name: ${fields.name}` : null,
+      fields.termin ? `Gewünschter Termin: ${fields.termin}` : null,
+      fields.telefon ? `Telefon: ${fields.telefon}` : null,
+      fields.ernaehrung ? `Ernährungswünsche oder Unverträglichkeiten: ${fields.ernaehrung}` : null,
+      fields.nachricht ? `Nachricht: ${fields.nachricht}` : null,
+    ];
+  } else if (weg === "institution") {
+    subject = `Anfrage Kooperation: ${fields.institution ?? ""}`;
+    lines = [
+      fields.institution ? `Institution: ${fields.institution}` : null,
+      fields.ansprechperson ? `Ansprechperson: ${fields.ansprechperson}` : null,
+      fields.format ? `Gewünschtes Format: ${fields.format}` : null,
+      fields.zeitraum ? `Ungefährer Zeitraum: ${fields.zeitraum}` : null,
+      fields.personenzahl ? `Anzahl Teilnehmende: ${fields.personenzahl}` : null,
+      fields.anliegen ? `Anliegen: ${fields.anliegen}` : null,
+    ];
+  } else {
+    subject = "Allgemeine Frage";
+    lines = [
+      fields.name ? `Name: ${fields.name}` : null,
+      fields.nachricht ? `Nachricht: ${fields.nachricht}` : null,
+    ];
+  }
 
-  const body = lines.join("\n");
-
+  const body = lines.filter((line): line is string => Boolean(line)).join("\n");
   return `mailto:${KONTAKT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
