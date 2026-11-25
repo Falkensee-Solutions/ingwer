@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
+  icons: {
+    icon: "/brand/logo-bildmarke-farbig.svg",
+  },
   authors: [{ name: "Forum Dialog e.V." }],
   robots: { index: true, follow: true },
   openGraph: {

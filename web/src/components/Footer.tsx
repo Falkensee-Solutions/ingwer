@@ -1,5 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FOOTER_NAV } from "@/lib/site";
+
+const KOOPERATIONSPARTNER = [
+  { src: "/logos/ekbo.svg", alt: "EKBO" },
+  {
+    src: "/logos/erzbistum-berlin-quer.svg",
+    alt: "Erzbistum Berlin",
+  },
+  {
+    src: "/logos/house-of-one-farbig.svg",
+    alt: "House of One (HoO)",
+  },
+];
 
 export function Footer() {
   return (
@@ -7,23 +20,62 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[72rem] px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
-            <p className="text-[1.35rem] font-extrabold uppercase leading-tight tracking-[-0.015em] text-[color:var(--color-ink)]">
-              Interreligiöse Werkstatt
-            </p>
-            <p className="script-claim mt-1 text-base text-[color:var(--color-primary)]">
-              Lernen durch Begegnung
-            </p>
+            <p className="eyebrow">Veranstalter</p>
+            <div className="mt-4 flex h-20 items-center justify-start">
+              <Image
+                src="/logos/forum-dialog.png"
+                alt="Forum Dialog e.V."
+                width={192}
+                height={80}
+                unoptimized
+                className="h-full w-full max-w-48 object-contain object-left"
+              />
+            </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
               Ein Projekt von Forum Dialog e.V. in Kooperation mit EKBO, Erzbistum Berlin und House of One.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
-              Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusammenhalt
-            </p>
-            <p className="mt-2 text-sm text-[color:var(--color-ink-muted)]">
-              [Förderlogo hier ergänzen]
-            </p>
           </div>
 
+          <div>
+            <p className="eyebrow">Kooperationspartner</p>
+            <ul className="mt-4 space-y-3">
+              {KOOPERATIONSPARTNER.map((partner) => (
+                <li
+                  key={partner.src}
+                  className="flex h-16 items-center justify-center rounded-xl border border-[color:var(--color-line)]/70 bg-[color:var(--color-bg)] px-5 py-2"
+                >
+                  <Image
+                    src={partner.src}
+                    alt={partner.alt}
+                    width={192}
+                    height={80}
+                    unoptimized
+                    className="h-full w-full object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="eyebrow">Förderung</p>
+            <div className="mt-4 flex h-20 items-center justify-start">
+              <Image
+                src="/logos/senat-berlin.png"
+                alt="Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusammenhalt"
+                width={192}
+                height={80}
+                unoptimized
+                className="h-full w-full max-w-48 object-contain object-left"
+              />
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
+              Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusammenhalt
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-12 border-t border-[color:var(--color-line)]/60 pt-10 md:grid-cols-2">
           <div>
             <p className="eyebrow">Kontakt</p>
             <ul className="mt-4 space-y-2.5 text-sm">

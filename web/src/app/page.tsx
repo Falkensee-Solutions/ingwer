@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/Container";
 import { Hero } from "@/components/Hero";
 import { TermineReihen } from "@/components/TermineReihen";
@@ -161,9 +162,16 @@ export default function Home() {
           >
             Träger
           </h2>
-          <p className="mt-4 text-center text-2xl font-bold text-[color:var(--color-ink)]">
-            Forum Dialog e.V.
-          </p>
+          <div className="mx-auto mt-5 flex h-24 w-full max-w-56 items-center justify-center rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-bg)] px-6 py-4">
+            <Image
+              src="/logos/forum-dialog.png"
+              alt="Forum Dialog e.V."
+              width={192}
+              height={80}
+              unoptimized
+              className="h-full w-full object-contain"
+            />
+          </div>
         </Container>
       </section>
 
@@ -175,13 +183,30 @@ export default function Home() {
           <h2 id="kooperationspartner-titel" className="eyebrow text-center">
             Kooperationspartner
           </h2>
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
-            {["EKBO", "Erzbistum Berlin", "House of One (HoO)"].map((partner) => (
+          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[
+              { src: "/logos/ekbo.svg", alt: "EKBO" },
+              {
+                src: "/logos/erzbistum-berlin-quer.svg",
+                alt: "Erzbistum Berlin",
+              },
+              {
+                src: "/logos/house-of-one-farbig.svg",
+                alt: "House of One (HoO)",
+              },
+            ].map((partner) => (
               <li
-                key={partner}
-                className="flex min-h-20 min-w-44 items-center justify-center rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-bg)] px-6 py-4 text-center font-semibold text-[color:var(--color-ink)]"
+                key={partner.src}
+                className="flex h-24 items-center justify-center rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-bg)] px-6 py-4"
               >
-                {partner}
+                <Image
+                  src={partner.src}
+                  alt={partner.alt}
+                  width={192}
+                  height={80}
+                  unoptimized
+                  className="h-full w-full object-contain"
+                />
               </li>
             ))}
           </ul>

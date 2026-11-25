@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { MAIN_NAV, SECONDARY_NAV, SITE, type NavItem } from "@/lib/site";
+import { MAIN_NAV, SECONDARY_NAV, type NavItem } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 function isHrefActive(pathname: string, href: string) {
@@ -166,15 +167,17 @@ export function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className="group flex flex-col text-[color:var(--color-ink)] no-underline"
-          aria-label={`${SITE.name} – Startseite`}
+          className="group flex shrink-0 items-center text-[color:var(--color-ink)] no-underline"
         >
-          <span className="text-[1.05rem] font-extrabold uppercase leading-tight tracking-[-0.01em] text-[color:var(--color-ink)] md:text-[1.2rem]">
-            {SITE.name}
-          </span>
-          <span className="script-claim mt-0.5 hidden text-sm text-[color:var(--color-primary)] md:block">
-            Lernen durch Begegnung
-          </span>
+          <Image
+            src="/brand/logo-farbig-quer-strich-bunt.svg"
+            alt="Interreligiöse Werkstatt – Lernen durch Begegnung"
+            width={238}
+            height={51}
+            priority
+            unoptimized
+            className="h-auto w-40 sm:w-52 lg:w-60"
+          />
         </Link>
 
         {/* Desktop nav */}
