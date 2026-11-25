@@ -5,6 +5,7 @@
 > - Jeder **Termin** gehört zu einer Reihe und hat immer dieselben Felder.
 > - Neuen Termin anlegen: Block „VORLAGE“ ganz unten kopieren, unter die passende Reihe setzen, ausfüllen, speichern.
 > - Unbekannte Angaben: `[folgt]` stehen lassen.
+> - Nach einem Termin: „Material“ und „Fotos“ ergänzen – dann erscheint alles im Archiv. Material ist öffentlich: nur Dinge hochladen, die alle sehen dürfen (keine Namen/Fotos von Teilnehmenden ohne Einverständnis).
 > - Flyer: Bild als JPG in den Ordner `web/public/flyer/` legen und den Pfad eintragen. Auf der Webseite erscheint dann „Flyer ansehen“.
 > - Vergangene Termine NICHT löschen. Die Webseite erkennt am Datum selbst, was vorbei ist, und zeigt es als „Rückblick“ bzw. im Archiv.
 > - Datum immer so schreiben: TT.MM.JJJJ (z. B. 05.12.2026). Bei mehreren Tagen: 29.01.2027–02.02.2027. Wenn nur der Monat feststeht: 04.2027.
@@ -13,7 +14,8 @@
 ---
 
 ## Reihe: Glaube in der Gesellschaft
-- **In Zusammenarbeit mit:** Nicolaus-Cusanus-Lehrstuhl für Theologie der Religionen (Prof. Dr. Dr. Felix Körner SJ), Zentralinstitut für Katholische Theologie der Humboldt-Universität zu Berlin
+- **In Zusammenarbeit mit:** Prof. Dr. Dr. Felix Körner SJ, Humboldt-Universität zu Berlin
+
 - **Hinweis zur Reihe:** Begleitend zur gleichnamigen Vorlesung „Glaube in der Gesellschaft“
 - **Beschreibung:** [folgt]
 
@@ -23,8 +25,10 @@
 - **Datum:** 21.11.2026
 - **Uhrzeit:** 14:00–18:00 Uhr
 - **Ort:** Forum Dialog e.V., Anton-Wilhelm-Amo-Str. 34, 10117 Berlin
-- **Programm:** Grundlagen des Islams · Gemeinsames Essen · Moscheebesuch · Praxis im Islam
+- **Programm:** Grundlagen des Islams · Praxis im Islam · Moscheebesuch · Gemeinsames Essen
 - **Flyer:** web/public/flyer/2026-11-21-islam.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
 - **Zielgruppe:** Offen für alle Interessierten
 - **Details:** [folgt]
 - **Hinweis:** [folgt]
@@ -84,6 +88,7 @@
 - **Ort:**
 - **Programm:** Punkt 1 · Punkt 2 · Punkt 3
 - **Flyer:** (optional) web/public/flyer/JJJJ-MM-TT-name.jpg
+- **Material:** (optional, nach dem Termin) Dateien in web/public/material/JJJJ-MM-TT-name/ – je Zeile: Anzeigename | Dateiname
 - **Fotos:** (optional, nach dem Termin) web/public/archiv/JJJJ/name/
 - **Fotos intern:** (optional) Link zu geschütztem Ordner, z. B. Google Drive mit Passwort
 - **Zielgruppe:**

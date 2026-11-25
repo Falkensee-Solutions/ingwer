@@ -201,12 +201,14 @@ Kacheln/Karten pro Jahr (aktuell **2025**, **2026**, **2027**), neuestes Jahr zu
 
 ## Unterseite pro Jahr (`/archiv/2025`, `/archiv/2026`, `/archiv/2027`)
 - **Hero:** Titel „Archiv 2025“ (bzw. 2026, 2027)
-- **Rückblick** – Liste der vergangenen Termine aus `Content/termine.md`, die in diesem Jahr stattgefunden haben (automatisch, nach Datum). Jeder Eintrag zeigt:
-  - Titel
-  - Zeitraum
-  - Art der Veranstaltung: Workshop oder Werkstatt
-  - Fotos: Galerie als Raster aus dem Ordner `web/public/archiv/<Jahr>/<Ordner der Veranstaltung>/` (falls vorhanden). Klick auf ein Foto öffnet es groß (mit Pfeilen zum Blättern, Schließen mit X oder Esc).
-  - Optional: Knopf „Weitere Fotos (nur für Teilnehmende)“ mit Link auf einen geschützten externen Ordner, falls in `Content/termine.md` beim Termin ein Feld „Fotos intern:“ mit Link steht.
+- **Rückblick** – Liste der vergangenen Termine aus `Content/termine.md`, die in diesem Jahr stattgefunden haben (automatisch, nach Datum). Jeder Eintrag als Karte:
+  - Titel, Datum, Art (Workshop/Werkstatt), Ort
+  - In Zusammenarbeit mit (aus der Reihe)
+  - Programm (falls vorhanden)
+  - Bereich „Material“: Flyer ansehen + alle Dateien aus dem Feld „Material“ als Download-Knöpfe (mit Dateityp, z. B. „Handout (PDF)“)
+  - Foto-Galerie als Raster aus dem Ordner im Feld „Fotos“ (falls vorhanden). Klick auf ein Foto öffnet es groß (mit Pfeilen zum Blättern, Schließen mit X oder Esc).
+  - Optional: Knopf „Weitere Fotos (nur für Teilnehmende)“, falls „Fotos intern“ einen Link enthält.
+  - Felder mit `[folgt]` werden nicht angezeigt.
 - Solange keine Einträge vorhanden sind: Text „Rückblick folgt.“
 - Jahre ohne Einträge und ohne Termine werden nicht angezeigt. Neue Jahre (z. B. 2028) erscheinen automatisch, sobald es Termine gibt.
 

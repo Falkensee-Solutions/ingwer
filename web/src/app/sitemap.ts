@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { TERMINE } from "@/data/termine";
+import { getArchivJahreFuerKacheln } from "@/lib/archiv";
 
 // Notwendig für `output: "export"` (statischer Export für GitHub Pages).
 export const dynamic = "force-static";
@@ -14,9 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/begegnung",
     "/aktuell",
     "/archiv",
-    "/archiv/2024",
-    "/archiv/2025",
-    "/archiv/2026",
     "/faq",
     "/kontakt",
     "/regelwerk",
@@ -24,9 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/datenschutz",
   ];
 
+  const archivJahre = getArchivJahreFuerKacheln().map((jahr) => `/archiv/${jahr}`);
   const termine = TERMINE.map((t) => `/termine/${t.slug}`);
 
-  return [...statisch, ...termine].map((path) => ({
+  return [...statisch, ...archivJahre, ...termine].map((path) => ({
     url: `${BASE}${path}`,
     lastModified: new Date(),
   }));

@@ -11,6 +11,10 @@ export type TerminEintrag = {
   ort?: string;
   programm: string[];
   flyer?: string;
+  material?: string;
+  materialDateien: { name: string; dateiname: string }[];
+  fotos?: string;
+  fotosIntern?: string;
   zielgruppe?: string;
   details?: string;
   hinweis?: string;
@@ -104,6 +108,16 @@ function setTerminField(termin: TerminEintrag, key: string, value: string) {
     case "Flyer":
       termin.flyer = cleanValue;
       break;
+    case "Material":
+      termin.material = cleanValue;
+      termin.materialDateien = [];
+      break;
+    case "Fotos":
+      termin.fotos = cleanValue;
+      break;
+    case "Fotos intern":
+      termin.fotosIntern = cleanValue;
+      break;
     case "Zielgruppe":
       termin.zielgruppe = cleanValue;
       break;
@@ -124,6 +138,7 @@ export function getTerminReihen(): TerminReihe[] {
   const reihen: TerminReihe[] = [];
   let aktuelleReihe: TerminReihe | undefined;
   let aktuellerTermin: TerminEintrag | undefined;
+  let materialZeilenAktiv = false;
 
   for (const line of markdown.split(/\r?\n/)) {
     if (/^##\s+VORLAGE\b/i.test(line)) break;
@@ -133,21 +148,37 @@ export function getTerminReihen(): TerminReihe[] {
       aktuelleReihe = { titel: reihenTitel[1].trim(), termine: [] };
       reihen.push(aktuelleReihe);
       aktuellerTermin = undefined;
+      materialZeilenAktiv = false;
       continue;
     }
 
     if (/^###\s+Termin\s*$/.test(line)) {
       if (aktuelleReihe) {
-        aktuellerTermin = { programm: [], anmeldung: false };
+        aktuellerTermin = { programm: [], materialDateien: [], anmeldung: false };
         aktuelleReihe.termine.push(aktuellerTermin);
       }
+      materialZeilenAktiv = false;
       continue;
     }
 
     const field = line.match(/^- \*\*(.+?):\*\*\s*(.*)$/);
-    if (!field) continue;
+    if (!field) {
+      if (aktuellerTermin && materialZeilenAktiv) {
+        const materialDatei = line.match(/^\s*(?:[-*]\s*)?([^|]+?)\s*\|\s*(.+?)\s*$/);
+        if (materialDatei) {
+          const [, name, dateiname] = materialDatei;
+          const cleanName = vorhandenerWert(name);
+          const cleanDateiname = vorhandenerWert(dateiname);
+          if (cleanName && cleanDateiname) {
+            aktuellerTermin.materialDateien.push({ name: cleanName, dateiname: cleanDateiname });
+          }
+        }
+      }
+      continue;
+    }
 
     if (aktuellerTermin) {
+      materialZeilenAktiv = field[1] === "Material";
       setTerminField(aktuellerTermin, field[1], field[2]);
     } else if (aktuelleReihe) {
       const value = vorhandenerWert(field[2]);
