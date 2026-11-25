@@ -16,8 +16,8 @@ Diese Regeln gelten für JEDE Aufgabe in diesem Projekt. Lies sie vor jeder Änd
 - Der Block „VORLAGE“ wird nie angezeigt.
 
 ## 2. Struktur ist fest vorgegeben
-- Die Hauptnavigation hat genau diese Punkte in dieser Reihenfolge: **Startseite, Archiv, Über uns** und rechts einen hervorgehobenen **Button „Kontakt“**.
-- Im Footer stehen: Kontakt, Regelwerk, Über uns, Impressum, Datenschutzerklärung.
+- Die Hauptnavigation hat genau diese Punkte in dieser Reihenfolge: **Startseite, Werkstatt planen, Archiv, Über uns** und rechts einen hervorgehobenen **Button „Kontakt“**.
+- Im Footer stehen: Werkstatt planen, Kontakt, Regelwerk, Über uns, Impressum, Datenschutzerklärung.
 - Füge keine weiteren Menüpunkte, Seiten oder Abschnitte hinzu, die nicht in `Content/website-inhalte.md` stehen.
 - Jede Seite, die es gibt, muss über das Menü oder den Footer erreichbar sein. Es darf keine „versteckten“ Seiten geben.
 
@@ -29,7 +29,9 @@ Diese Regeln gelten für JEDE Aufgabe in diesem Projekt. Lies sie vor jeder Änd
 
 ## 4. Sicherheit beim Arbeiten
 - Lösche keine Seiten, Ordner oder Dateien, ohne vorher eine Liste zu zeigen und meine Zustimmung abzuwarten.
-- Alte Adressen (URLs), die wegfallen, sollen per Weiterleitung (redirect in `next.config`) auf die passende neue Seite führen, damit keine Links ins Leere laufen.
+- Die Seite wird statisch über GitHub Pages veröffentlicht. Weiterleitungen in `next.config` funktionieren deshalb NICHT. Alte Adressen, die wegfallen, bekommen stattdessen eine kleine Weiterleitungsseite (sofortige Weiterleitung + Link „Weiter zur neuen Seite“), Ziele siehe `Content/website-inhalte.md`.
+- Das Projekt ist öffentlich. Keine persönlichen Daten (Namen von Teilnehmenden, Kontaktdaten) und keine internen Dokumente im Projekt ablegen.
+- Fotos: Nur die Fotos verwenden, die ich in `web/public/archiv/` lege (diese sind freigegeben). Keine Namen zu Personen auf Fotos dazuschreiben. Fotos vor dem Einbauen verkleinern/komprimieren (max. ca. 1600 px breit), damit die Seite schnell lädt. Jedes Foto bekommt eine kurze Bildbeschreibung (alt-Text) ohne Namen, z. B. „Gruppenfoto beim Werkstatttag“.
 - Impressum und Datenschutzerklärung: Text NICHT ändern, nur in das neue Design übernehmen.
 - Ändere nichts außerhalb des Ordners `web/`, außer ich bitte ausdrücklich darum.
 - Erkläre nach jeder Aufgabe in einfachem Deutsch (ohne Fachbegriffe), was du geändert hast und welche Dateien betroffen sind.

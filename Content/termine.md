@@ -7,12 +7,14 @@
 > - Unbekannte Angaben: `[folgt]` stehen lassen.
 > - Flyer: Bild als JPG in den Ordner `web/public/flyer/` legen und den Pfad eintragen. Auf der Webseite erscheint dann „Flyer ansehen“.
 > - Vergangene Termine NICHT löschen. Die Webseite erkennt am Datum selbst, was vorbei ist, und zeigt es als „Rückblick“ bzw. im Archiv.
-> - Datum immer so schreiben: TT.MM.JJJJ (z. B. 05.12.2026). Bei mehreren Tagen: 29.01.2027–02.02.2027.
+> - Datum immer so schreiben: TT.MM.JJJJ (z. B. 05.12.2026). Bei mehreren Tagen: 29.01.2027–02.02.2027. Wenn nur der Monat feststeht: 04.2027.
+> - Nur Termine eintragen, die offiziell feststehen. Achtung: Diese Datei ist bei GitHub öffentlich einsehbar – keine internen Planungen hier notieren.
 
 ---
 
 ## Reihe: Glaube in der Gesellschaft
-- **In Zusammenarbeit mit:** Theologische Fakultät der HU Berlin
+- **In Zusammenarbeit mit:** Nicolaus-Cusanus-Lehrstuhl für Theologie der Religionen (Prof. Dr. Dr. Felix Körner SJ), Zentralinstitut für Katholische Theologie der Humboldt-Universität zu Berlin
+- **Hinweis zur Reihe:** Begleitend zur gleichnamigen Vorlesung „Glaube in der Gesellschaft“
 - **Beschreibung:** [folgt]
 
 ### Termin
@@ -54,37 +56,21 @@
 
 ---
 
-## Reihe: Lazarus Schulen
+## Reihe: Lazarus
 - **In Zusammenarbeit mit:** Lazarus
 - **Beschreibung:** [folgt]
 
 ### Termin
 - **Art:** Werkstatt
-- **Titel:** Lazarus Schulen
-- **Datum:** 06.04.2027–09.04.2027
+- **Titel:** [folgt]
+- **Datum:** 04.2027
 - **Uhrzeit:** mehrtägig
 - **Ort:** [folgt]
+- **Programm:** [folgt]
 - **Zielgruppe:** [folgt]
 - **Details:** [folgt]
-- **Hinweis:** [folgt]
-- **Anmeldung:** [folgt]
-
----
-
-## Reihe: Gemeinde
-- **In Zusammenarbeit mit:** Lazarus
-- **Beschreibung:** [folgt]
-
-### Termin
-- **Art:** Werkstatt
-- **Titel:** Gemeinde
-- **Datum:** 06.04.2027–09.04.2027
-- **Uhrzeit:** mehrtägig
-- **Ort:** [folgt]
-- **Zielgruppe:** [folgt]
-- **Details:** [folgt]
-- **Hinweis:** [folgt]
-- **Anmeldung:** [folgt]
+- **Hinweis:** Der genaue Termin wird noch bekannt gegeben.
+- **Anmeldung:** nein
 
 ---
 
@@ -98,6 +84,8 @@
 - **Ort:**
 - **Programm:** Punkt 1 · Punkt 2 · Punkt 3
 - **Flyer:** (optional) web/public/flyer/JJJJ-MM-TT-name.jpg
+- **Fotos:** (optional, nach dem Termin) web/public/archiv/JJJJ/name/
+- **Fotos intern:** (optional) Link zu geschütztem Ordner, z. B. Google Drive mit Passwort
 - **Zielgruppe:**
 - **Details:**
 - **Hinweis:**

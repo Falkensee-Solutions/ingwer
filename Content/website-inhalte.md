@@ -11,8 +11,9 @@
 | Seite | Adresse | Erreichbar über |
 |---|---|---|
 | Startseite | `/` | Menü |
+| Werkstatt planen | `/werkstatt-planen` | Menü + Startseite |
 | Archiv | `/archiv` | Menü |
-| Archiv 2025 | `/archiv/2025` | Archiv-Seite |
+| Archiv 2025 (Pilotprojekt) | `/archiv/2025` | Archiv-Seite |
 | Archiv 2026 | `/archiv/2026` | Archiv-Seite |
 | Archiv 2027 | `/archiv/2027` | Archiv-Seite |
 | Über uns | `/ueber-uns` | Menü + Footer |
@@ -21,13 +22,24 @@
 | Impressum | `/impressum` | Footer |
 | Datenschutzerklärung | `/datenschutz` | Footer |
 
-Alle anderen bisherigen Seiten (z. B. aktuell, begegnung, angebote, formate, konzept, materialien, mitmachen, mitorganisieren, partner, teilnehmen, termine, werkstattprodukte) fallen weg und werden auf die passende neue Seite weitergeleitet (meist Startseite oder Kontakt).
+Alle anderen bisherigen Seiten fallen weg und bekommen eine kleine Weiterleitungsseite (GitHub Pages ist statisch, `next.config`-Redirects funktionieren nicht):
+- `/aktuell`, `/begegnung`, `/formate`, `/formate/*`, `/konzept`, `/termine`, `/termine/*` → `/`
+- `/mitorganisieren`, `/partner` → `/werkstatt-planen`
+- `/mitmachen`, `/teilnehmen` → `/kontakt`
+- `/materialien`, `/materialien/*`, `/werkstattprodukte`, `/archiv/2024` → `/archiv`
+
+## Zielgruppen
+Die Webseite spricht drei Gruppen an:
+1. **Interessierte, die das Format kennenlernen wollen** → Startseite (Konzept, Kerninhalte, Format, FAQ)
+2. **Teilnehmende** → Aktuelle Termine auf der Startseite + Anmeldung über Kontakt
+3. **Institutionen / mögliche Kooperationspartner** → Seite „Werkstatt planen“
 
 ## Menüleiste (oben, auf jeder Seite)
 1. Startseite
-2. Archiv
-3. Über uns
-4. Button: **Kontakt** (hervorgehoben, führt zu `/kontakt`)
+2. Werkstatt planen
+3. Archiv
+4. Über uns
+5. Button: **Kontakt** (hervorgehoben, führt zu `/kontakt`)
 
 ---
 
@@ -40,6 +52,11 @@ Alle anderen bisherigen Seiten (z. B. aktuell, begegnung, angebote, formate, kon
 Die Interreligiöse Werkstatt ist ein Bildungsformat von Forum Dialog e.V. für junge Menschen mit evangelischen, katholischen oder muslimischen Hintergründen. Gleichzeitig sind alle interessierten Menschen mit einer dialogoffenen Weltanschauung willkommen.
 
 Im Mittelpunkt steht eine mehrtägige Exkursion. Das Ziel hierbei ist das gegenseitige Kennenlernen, wertschätzende Gespräche im geschützten Raum, das Teilen von Mahlzeiten und Zimmern sowie die Arbeit an einem interreligiös-kreativen Projekt, bei dem der Dialog greifbar wird.
+
+**Drei Wege im Hero** (gut sichtbar, nebeneinander bzw. auf dem Handy untereinander):
+- Button 1 (Koralle): **„Termine & Teilnahme“** → springt zu „Aktuelle Termine“
+- Button 2 (Türkis-Rand): **„Werkstatt planen“** → `/werkstatt-planen`
+- Kleiner Textlink darunter: **„Mehr über das Format“** → springt zu „Das Konzept“
 
 ## Abschnitt 2: Träger
 Logo: Forum Dialog e.V.
@@ -57,7 +74,9 @@ Anzeige:
 - Vergangene Termine (Datum vor heute) sind ausgegraut und mit „Rückblick“ markiert, bleiben aber im Zeitstrahl sichtbar, solange die Reihe noch nicht vorbei ist.
 - Die Reihe mit dem nächsten anstehenden Termin ist offen. Alle anderen Reihen sind **aufklappbar/zuklappbar**.
 - Ist eine ganze Reihe vorbei, verschwindet sie von der Startseite und erscheint im Archiv des passenden Jahres.
-- Bei Terminen mit „Anmeldung: ja“ gibt es einen Button „Anmelden“, der auf `/kontakt` führt und den Titel des Termins im Feld „Gewünschtes Format“ schon einträgt.
+- Bei Terminen mit „Anmeldung: ja“ gibt es einen Button „Anmelden“, der auf `/kontakt` führt, dort den Weg „Ich möchte teilnehmen“ auswählt und den Titel des Termins schon einträgt.
+- Ist bei einem Datum nur Monat und Jahr bekannt (z. B. `04.2027`), wird „April 2027“ angezeigt.
+- Unter allen Terminen steht: **„Weitere Werkstätten für 2027 sind in Planung.“**
 - Leere Angaben (`[folgt]`) werden NICHT angezeigt.
 - Jeder Termin sieht aus wie ein Mini-Flyer (siehe „Termin-Karte“ in `Content/design.md`). Wenn ein Flyer hinterlegt ist: Link „Flyer ansehen“.
 
@@ -116,10 +135,55 @@ Der genaue Beitrag hängt von der jeweiligen Veranstaltung ab. In der Regel lieg
 
 **Wie kann ich mich anmelden?**
 Die Anmeldung ist ganz unkompliziert: Nutze einfach unser Kontaktformular, um deinen Platz zu sichern.
-→ Link mit dem Text „Zum Kontaktformular“ auf `/kontakt`
+→ Link mit dem Text „Zum Kontaktformular“ auf `/kontakt` (Weg „Ich möchte teilnehmen“ vorausgewählt)
 
 **Bekomme ich eine Teilnahmebestätigung oder ein Teilnahmezertifikat?**
 Ja, sehr gerne stellen wir dir nach der Teilnahme eine entsprechende Bestätigung bzw. ein Zertifikat aus.
+
+---
+
+# WERKSTATT PLANEN (`/werkstatt-planen`)
+
+> ENTWURF – Text bitte von Forum Dialog prüfen lassen. Grundlage: Konzepthandbuch.
+
+## Hero
+**Titel:** Werkstatt planen
+**Claim:** Gemeinsam eine Interreligiöse Werkstatt gestalten
+
+Sie möchten mit Ihrer Gemeinde, Schule, Hochschule oder Einrichtung eine Interreligiöse Werkstatt durchführen? Wir begleiten Sie von der ersten Idee bis zur Durchführung.
+
+Button: **„Anfrage stellen“** → `/kontakt` (Weg „Wir sind eine Institution“ vorausgewählt)
+
+## Für wen?
+Gemeinden, Kirchen, Moscheevereine, Jugendgruppen, Schulen, Hochschulen, Ausbildungsstätten und weitere Einrichtungen, die Begegnung zwischen christlichen und muslimischen Menschen ermöglichen möchten.
+
+## So läuft eine Kooperation ab
+Als Zeitstrahl mit 5 Schritten (mit Linien-Symbolen):
+1. **Kennenlernen:** Wir sprechen über Ihre Gruppe, Ihre Ziele und Ihre Wünsche.
+2. **Gemeinsam planen:** Ein Team aus katholischer, evangelischer und muslimischer Perspektive plant die Werkstatt mit Ihnen.
+3. **Vorbereitende Workshops:** Die Teilnehmenden lernen andere religiöse Traditionen und das eigene Dialogverständnis kennen.
+4. **Die Werkstatt:** Mehrere Tage gemeinsames Leben, Gespräche, religiöse Praxis und ein gemeinsames Werkstattprodukt.
+5. **Auswertung:** Wir werten die Werkstatt gemeinsam aus.
+
+## Was wir mitbringen
+- Erfahrung aus unserem Pilotprojekt 2025
+- Ein interreligiöses Team (katholisch, evangelisch, muslimisch)
+- Ein erprobtes Regelwerk für den Dialog → Link „Zum Regelwerk“ auf `/regelwerk`
+- Begleitung bei Planung, Programm und Durchführung
+
+## Gut zu wissen
+- Empfohlene Gruppengröße: etwa 18 bis 21 Teilnehmende
+- Für eine erste Werkstatt empfehlen wir einen Vorlauf von mehreren Monaten.
+
+## Bisher in Zusammenarbeit mit
+Automatisch aus `Content/termine.md`: Liste der Reihen mit „In Zusammenarbeit mit“ (ohne `[folgt]`).
+
+## Konzepthandbuch
+[folgt] – NOCH NICHT veröffentlichen (wird noch lektoriert). Abschnitt vorerst nicht anzeigen.
+
+## Abschluss
+**Titel:** Interesse geweckt?
+Button: **„Anfrage stellen“** → `/kontakt` (Weg „Wir sind eine Institution“ vorausgewählt)
 
 ---
 
@@ -129,8 +193,8 @@ Ja, sehr gerne stellen wir dir nach der Teilnahme eine entsprechende Bestätigun
 **Titel:** Archiv
 **Claim:** Einblicke in vergangene Begegnungen, Ideen und kreative Prozesse.
 
-## Foto-Karussell
-Karussell mit ausgewählten Fotos. Fotos liegen im Ordner `web/public/archiv/` (werden nachgeliefert; bis dahin neutrale Platzhalter-Flächen ohne Fremdbilder).
+## Foto-Diashow
+Diashow mit ausgewählten Fotos aus allen Jahren: wechselt langsam automatisch, mit Pfeilen zum Weiterklicken, auf dem Handy wischbar. Fotos liegen im Ordner `web/public/archiv/auswahl/` (werden nachgeliefert; bis dahin neutrale Platzhalter-Flächen ohne Fremdbilder).
 
 ## Jahre
 Kacheln/Karten pro Jahr (aktuell **2025**, **2026**, **2027**), neuestes Jahr zuerst. Jede führt auf eine eigene Seite.
@@ -141,7 +205,8 @@ Kacheln/Karten pro Jahr (aktuell **2025**, **2026**, **2027**), neuestes Jahr zu
   - Titel
   - Zeitraum
   - Art der Veranstaltung: Workshop oder Werkstatt
-  - Material: Fotos, Videos (aus dem Ordner `web/public/archiv/<Jahr>/<Titel>/`, falls vorhanden)
+  - Fotos: Galerie als Raster aus dem Ordner `web/public/archiv/<Jahr>/<Ordner der Veranstaltung>/` (falls vorhanden). Klick auf ein Foto öffnet es groß (mit Pfeilen zum Blättern, Schließen mit X oder Esc).
+  - Optional: Knopf „Weitere Fotos (nur für Teilnehmende)“ mit Link auf einen geschützten externen Ordner, falls in `Content/termine.md` beim Termin ein Feld „Fotos intern:“ mit Link steht.
 - Solange keine Einträge vorhanden sind: Text „Rückblick folgt.“
 - Jahre ohne Einträge und ohne Termine werden nicht angezeigt. Neue Jahre (z. B. 2028) erscheinen automatisch, sobald es Termine gibt.
 
@@ -176,14 +241,32 @@ Logos: EKBO · Erzbistum Berlin · House of One
 **Claim:** Das Formular öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Es werden keine Daten auf dieser Website gespeichert.
 
 ## Formular (öffnet E-Mail an werkstatt@forumdialog.org, speichert nichts)
-Felder in dieser Reihenfolge:
+
+Ganz oben eine Auswahl mit drei Karten/Knöpfen: **„Worum geht es?“**
+1. **Ich möchte teilnehmen**
+2. **Wir sind eine Institution**
+3. **Ich habe eine allgemeine Frage**
+
+Je nach Auswahl erscheinen nur die passenden Felder. Die Auswahl kann über die Adresse vorausgewählt werden (z. B. `/kontakt?weg=teilnehmen`, `?weg=institution`). Betreff der E-Mail je nach Weg: „Anmeldung: <Termin>“, „Anfrage Kooperation: <Institution>“, „Allgemeine Frage“.
+
+### Weg 1: Ich möchte teilnehmen
+1. Name (Pflichtfeld)
+2. Gewünschter Termin (Auswahl aus den Terminen mit „Anmeldung: ja“ in `Content/termine.md`)
+3. Telefon (optional)
+4. Ernährungswünsche oder Unverträglichkeiten (optional)
+5. Nachricht (optional)
+
+### Weg 2: Wir sind eine Institution
 1. Institution (Pflichtfeld)
 2. Ansprechperson
-3. E-Mail-Adresse (optional)
-4. Gewünschtes Format
-5. Ungefährer Zeitraum – Platzhaltertext: „zum Beispiel Herbst 2027“
-6. Anzahl Teilnehmende – Platzhaltertext: „zum Beispiel 20“
-7. Anliegen
+3. Gewünschtes Format
+4. Ungefährer Zeitraum – Platzhaltertext: „zum Beispiel Herbst 2027“
+5. Anzahl Teilnehmende – Platzhaltertext: „zum Beispiel 20“
+6. Anliegen
+
+### Weg 3: Ich habe eine allgemeine Frage
+1. Name
+2. Nachricht (Pflichtfeld)
 
 ---
 
@@ -232,6 +315,7 @@ Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusamme
 - Standort: Anton-Wilhelm-Amo-Str. 34, 10117 Berlin
 
 **Links**
+- Werkstatt planen → `/werkstatt-planen`
 - Kontakt → `/kontakt`
 - Regelwerk → `/regelwerk`
 - Über uns → `/ueber-uns`
