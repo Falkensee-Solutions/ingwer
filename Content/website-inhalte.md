@@ -278,7 +278,7 @@ Nach Anrede, Titel und Name (= Ansprechperson):
 
 ### Weg 3: Ich habe eine allgemeine Frage
 Nach Anrede, Titel und Name:
-1. Woher kommen Sie? (optional) – Platzhaltertext: „z. B. Hochschule, Gemeinde, Verein, Schule“
+1. Einrichtung oder Organisation (optional) – Platzhaltertext: „z. B. Hochschule, Gemeinde, Verein, Schule“
 2. Nachricht (Pflichtfeld)
 
 ---
@@ -336,3 +336,11 @@ Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusamme
 - Datenschutzerklärung → `/datenschutz`
 
 © 2026 Forum Dialog e.V. – Interreligiöse Werkstatt. Alle Inhalte vorbehaltlich juristischer Prüfung.
+
+---
+
+# OFFENE PUNKTE (nicht auf der Webseite anzeigen)
+- [ ] Einheitlich „du“ oder „Sie“ auf der ganzen Webseite festlegen (FAQ duzt, Kontaktformular siezt) – mit der Leitung klären, dann in einem Schritt anpassen
+- [ ] Datenschutzerklärung von der Datenschutz-Ansprechperson prüfen lassen: Angaben zu Ernährung/Unverträglichkeiten (Gesundheitsdaten) kommen per E-Mail über das Kontaktformular und werden nur für die Verpflegung genutzt
+- [ ] Text der Seite „Werkstatt planen“ (Entwurf) von der Leitung freigeben lassen
+- [ ] Mit Prof. Körner klären, ob und wie er/der Lehrstuhl auf der Webseite genannt werden möchte

@@ -137,7 +137,7 @@ export function KontaktFormular({ termine }: { termine: string[] }) {
 
         {weg === "frage" ? (
           <>
-            <Field id="woher" label="Woher kommen Sie? (optional)" placeholder="z. B. Hochschule, Gemeinde, Verein, Schule" value={form.woher ?? ""} onChange={(v) => update("woher", v)} />
+            <Field id="einrichtung" label="Einrichtung oder Organisation (optional)" placeholder="z. B. Hochschule, Gemeinde, Verein, Schule" value={form.einrichtung ?? ""} onChange={(v) => update("einrichtung", v)} />
             <Textarea id="nachricht" label="Nachricht" required value={form.nachricht ?? ""} onChange={(v) => update("nachricht", v)} />
           </>
         ) : null}

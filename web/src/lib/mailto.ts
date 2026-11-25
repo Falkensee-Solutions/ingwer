@@ -6,7 +6,7 @@ export type MailtoFields = {
   anrede?: string;
   titel?: string;
   name?: string;
-  woher?: string;
+  einrichtung?: string;
   termin?: string;
   telefon?: string;
   ernaehrung?: string;
@@ -57,7 +57,7 @@ export function buildMailto(wegOrFields: KontaktWeg | MailtoFields, fieldsArg?: 
       fields.anrede ? `Anrede: ${fields.anrede}` : null,
       fields.titel ? `Titel: ${fields.titel}` : null,
       fields.name ? `Vor- und Nachname: ${fields.name}` : null,
-      fields.woher ? `Woher kommen Sie?: ${fields.woher}` : null,
+      fields.einrichtung ? `Einrichtung oder Organisation: ${fields.einrichtung}` : null,
       fields.nachricht ? `Nachricht: ${fields.nachricht}` : null,
     ];
   }
