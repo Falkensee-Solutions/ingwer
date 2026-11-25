@@ -18,20 +18,19 @@ export type NavItem = {
 };
 
 export const MAIN_NAV: NavItem[] = [
-  { href: "/begegnung", label: "Begegnung" },
-  { href: "/aktuell", label: "Aktuell" },
+  { href: "/", label: "Startseite" },
+  { href: "/werkstatt-planen", label: "Werkstatt planen" },
   { href: "/archiv", label: "Archiv" },
   { href: "/ueber-uns", label: "Über uns" },
-  { href: "/kontakt", label: "Kontakt" },
 ];
 
 export const SECONDARY_NAV: NavItem[] = [];
 
 export const FOOTER_NAV = [
+  { href: "/werkstatt-planen", label: "Werkstatt planen" },
   { href: "/kontakt", label: "Kontakt" },
   { href: "/regelwerk", label: "Regelwerk" },
   { href: "/ueber-uns", label: "Über uns" },
-  { href: "/faq", label: "FAQ" },
   { href: "/impressum", label: "Impressum" },
-  { href: "/datenschutz", label: "Datenschutz" },
+  { href: "/datenschutz", label: "Datenschutzerklärung" },
 ] as const;
