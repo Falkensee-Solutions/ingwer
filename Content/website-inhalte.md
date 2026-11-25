@@ -216,18 +216,38 @@ Kacheln/Karten pro Jahr (aktuell **2025**, **2026**, **2027**), neuestes Jahr zu
 
 ## Das Team
 
+Jede Person als Karte mit drei Zeilen:
+1. **Name** (mit akademischem Grad, falls gewünscht)
+2. Funktion / Status
+3. Institution (ausgeschrieben)
+Zeilen mit `[folgt]` werden NICHT angezeigt.
+
 **Projektleitung**
-- Dr. Erkam Cebi – Projektleiter
+- Dr. Erkam Cebi
+  - Funktion: Projektleiter
+  - Institution: Forum Dialog e.V.
 
 **Projektmitarbeitende**
-- Johannes Buskühl – katholischer Mitarbeiter
-- Malte Apmann – evangelischer Mitarbeiter
-- Semiha Cambudak – muslimische Mitarbeiterin
+- Johannes Buskühl
+  - Funktion: Katholischer Mitarbeiter
+  - Institution: Forum Dialog e.V.
+- Malte Apmann
+  - Funktion: Evangelischer Mitarbeiter
+  - Institution: Forum Dialog e.V.
+- Semiha Cambudak
+  - Funktion: Muslimische Mitarbeiterin
+  - Institution: Forum Dialog e.V.
 
 **Koordinationsteam**
-- Angelica Hilsebein – Erzbistum
-- Dorothea Gauland – EKBO
-- Imam Kadir Sanci – House of One (HoO)
+- Angelica Hilsebein, M.A.
+  - Funktion: Referentin für den interreligiösen Dialog
+  - Institution: Erzbistum Berlin
+- Pfarrerin Dorothea Gauland
+  - Funktion: Landespfarrerin für interreligiösen Dialog
+  - Institution: Evangelische Kirche Berlin-Brandenburg-schlesische Oberlausitz (EKBO)
+- Imam Kadir Sancı, M.A.
+  - Funktion: Mitglied des Präsidiums
+  - Institution: House of One – Bet- und Lehrhaus Berlin
 
 ## Unsere Kooperationspartner
 Logos: EKBO · Erzbistum Berlin · House of One
@@ -343,4 +363,5 @@ Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusamme
 - [ ] Einheitlich „du“ oder „Sie“ auf der ganzen Webseite festlegen (FAQ duzt, Kontaktformular siezt) – mit der Leitung klären, dann in einem Schritt anpassen
 - [ ] Datenschutzerklärung von der Datenschutz-Ansprechperson prüfen lassen: Angaben zu Ernährung/Unverträglichkeiten (Gesundheitsdaten) kommen per E-Mail über das Kontaktformular und werden nur für die Verpflegung genutzt
 - [ ] Text der Seite „Werkstatt planen“ (Entwurf) von der Leitung freigeben lassen
+- [ ] Team-Angaben (Grad, Funktion, Institution) mit den Personen abstimmen, v. a. Koordinationsteam; Johannes, Malte, Semiha: wirklich bei Forum Dialog angestellt?
 - [ ] Mit Prof. Körner klären, ob und wie er/der Lehrstuhl auf der Webseite genannt werden möchte
