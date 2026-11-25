@@ -27,10 +27,7 @@ export const MAIN_NAV: NavItem[] = [
 export const SECONDARY_NAV: NavItem[] = [];
 
 export const FOOTER_NAV = [
-  { href: "/werkstatt-planen", label: "Werkstatt planen" },
-  { href: "/kontakt", label: "Kontakt" },
   { href: "/regelwerk", label: "Regelwerk" },
-  { href: "/ueber-uns", label: "Über uns" },
   { href: "/impressum", label: "Impressum" },
   { href: "/datenschutz", label: "Datenschutzerklärung" },
 ] as const;

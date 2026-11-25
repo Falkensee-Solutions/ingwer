@@ -20,7 +20,7 @@ export default function ImpressumPage() {
           Website muss das Impressum juristisch geprüft und finalisiert werden.
         </HinweisBox>
 
-        <div className="prose-iw mt-10">
+        <div className="prose-iw mt-8 rounded-3xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-10">
           <h2>Angaben gemäß § 5 TMG</h2>
           <p>
             Forum Dialog e.V.

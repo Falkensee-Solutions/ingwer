@@ -21,7 +21,7 @@ export default function DatenschutzPage() {
           technische Umsetzung angepasst werden.
         </HinweisBox>
 
-        <div className="prose-iw mt-10">
+        <div className="prose-iw mt-8 rounded-3xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-10">
           <h2>1. Verantwortliche Stelle</h2>
           <p>
             Forum Dialog e.V., Anton-Wilhelm-Amo-Straße 34, 10117 Berlin. Vollständige

@@ -28,9 +28,11 @@ export function RuleAccordion({ regeln }: { regeln: Regel[] }) {
                   <span className="block text-[1.02rem] font-semibold tracking-[-0.005em] text-[color:var(--color-ink)]">
                     {r.titel}
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
-                    {r.kurz}
-                  </span>
+                  {r.kurz ? (
+                    <span className="mt-1 block text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
+                      {r.kurz}
+                    </span>
+                  ) : null}
                 </span>
                 <span
                   aria-hidden="true"

@@ -306,27 +306,35 @@ Nach Anrede, Titel und Name:
 ---
 
 # REGELWERK (`/regelwerk`)
-Als normale HTML-Seite (nicht als PDF). Bestehenden Erklärtext der bisherigen Regelwerk-Seite übernehmen, aber genau diese 17 Überschriften in dieser Reihenfolge verwenden:
+Als schlichte HTML-Seite. Quelle ist NUR dieser Abschnitt (NICHT die Datei Content/Regelwerk.md – die ist veraltet).
+Darstellung: nummerierte Liste, pro Regel nur die Überschrift sichtbar; der Satz erscheint beim Aufklappen (Klick auf die Überschrift). Alle Regeln sind anfangs zugeklappt.
 
-1. Würde und Respekt
-2. Selbstbeschreibung statt Zuschreibung
-3. Keine Missionierung, kein Überreden
-4. Sprechen aus der Ich-Perspektive
-5. Aktives Zuhören
-6. Fragen sind willkommen
-7. Vertraulichkeit
-8. Diskriminierung hat keinen Platz
-9. Unterschiedliche religiöse und weltanschauliche Praxis wird respektiert
-10. Freiwilligkeit und Grenzen
-11. Sensibler Umgang mit Sprache
-12. Privatsphäre und Körpergrenzen
-13. Fotos, Videos und Social Media
-14. Verantwortung für die Gemeinschaft
-15. Konflikte werden angesprochen
-16. Leitungsteam und Schutzauftrag
-17. Gemeinsames Ziel
+## Hero
+**Titel:** Regelwerk
+**Claim:** Damit Dialog gelingt
+Ausgehend von unseren Erfahrungen im interreligiösen Dialog haben wir ein Regelwerk erarbeitet.
 
-Wenn zu einer Überschrift kein bestehender Text existiert: `[folgt]`.
+## Die Regeln
+1. **Würde und Respekt** – Jeder Mensch hat Würde und wird mit Respekt und Aufmerksamkeit behandelt.
+2. **Selbstbeschreibung statt Zuschreibung** – Jede Person spricht für sich selbst.
+3. **Keine Missionierung, kein Überreden** – Eigene Überzeugungen dürfen geteilt, aber nicht aufgedrängt werden.
+4. **Sprechen aus der Ich-Perspektive** – Aus der eigenen Erfahrung sprechen.
+5. **Aktives Zuhören** – Erst verstehen, dann antworten.
+6. **Fragen sind willkommen** – Ehrliche Fragen sind erlaubt – persönliche Antworten bleiben freiwillig.
+7. **Vertraulichkeit** – Was in der Werkstatt geteilt wird, bleibt dort.
+8. **Diskriminierung hat keinen Platz** – Diskriminierung, Abwertung und Menschenfeindlichkeit haben keinen Platz.
+9. **Unterschiedliche religiöse und weltanschauliche Praxis wird respektiert** – Gebet, Stille, Fasten, Speiseregeln, Feiertage und Symbole werden respektiert.
+10. **Freiwilligkeit und Grenzen** – Teilnahme an Gesprächen, Übungen und Ritualen ist freiwillig.
+11. **Sensibler Umgang mit Sprache** – Wertschätzende Sprache verwenden, bei Unsicherheit nachfragen.
+12. **Privatsphäre und Körpergrenzen** – Rückzugsräume und persönliche Gegenstände werden respektiert.
+13. **Fotos, Videos und Social Media** – Aufnahmen nur mit Zustimmung. Veröffentlichung nur mit Freigabe.
+14. **Verantwortung für die Gemeinschaft** – Pünktlichkeit, Verlässlichkeit und Rücksicht gehören zum gemeinsamen Rahmen.
+15. **Konflikte werden angesprochen** – Konflikte und Verletzungen werden nicht ignoriert.
+16. **Leitungsteam und Schutzauftrag** – Das Leitungsteam ist Ansprechpartner für Unsicherheiten, Konflikte und Grenzverletzungen.
+17. **Gemeinsames Ziel** – Unterschiede verstehen, Vorurteile abbauen, Respekt einüben.
+
+## Später (noch nicht anzeigen)
+Download „Ausführliches Regelwerk (PDF)“ – sobald die neueste Fassung fertig ist.
 
 ---
 
@@ -349,11 +357,8 @@ Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusamme
 - Instagram: werkstatt_forumdialog (mit Instagram-Icon, Link: https://www.instagram.com/werkstatt_forumdialog/)
 - Standort: Anton-Wilhelm-Amo-Str. 34, 10117 Berlin
 
-**Links**
-- Werkstatt planen → `/werkstatt-planen`
-- Kontakt → `/kontakt`
+**Links** (Überschrift „Mehr“) – nur diese drei, der Rest steht schon im Menü:
 - Regelwerk → `/regelwerk`
-- Über uns → `/ueber-uns`
 - Impressum → `/impressum`
 - Datenschutzerklärung → `/datenschutz`
 
@@ -366,4 +371,5 @@ Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusamme
 - [ ] Datenschutzerklärung von der Datenschutz-Ansprechperson prüfen lassen: Angaben zu Ernährung/Unverträglichkeiten (Gesundheitsdaten) kommen per E-Mail über das Kontaktformular und werden nur für die Verpflegung genutzt
 - [ ] Text der Seite „Werkstatt planen“ (Entwurf) von der Leitung freigeben lassen
 - [ ] Team-Angaben (Grad, Funktion, Institution) mit den Personen abstimmen, v. a. Koordinationsteam; Johannes, Malte, Semiha: wirklich bei Forum Dialog angestellt?
+- [ ] Regelwerk: Kurz-Sätze stammen aus einer alten Fassung – mit der neuesten Fassung abgleichen (Anzahl und Wortlaut der Regeln)
 - [ ] Mit Prof. Körner klären, ob und wie er/der Lehrstuhl auf der Webseite genannt werden möchte

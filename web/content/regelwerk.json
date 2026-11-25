@@ -3,62 +3,104 @@
     {
       "nr": 1,
       "titel": "Würde und Respekt",
-      "kurz": "Jeder Mensch hat Würde.",
-      "lang": "Jeder Mensch hat Würde. Es gilt, sie mit Respekt und Aufmerksamkeit zu behandeln – unabhängig von Religion, Konfession, Weltanschauung, Herkunft, Geschlecht, sexueller Orientierung, Alter, Behinderung, sozialer Lage und Lebensführung."
+      "kurz": "",
+      "lang": "Jeder Mensch hat Würde und wird mit Respekt und Aufmerksamkeit behandelt."
     },
     {
       "nr": 2,
       "titel": "Selbstbeschreibung statt Zuschreibung",
-      "kurz": "Jede Person spricht nur für sich selbst.",
-      "lang": "Jede Person spricht nur für sich selbst. Niemand wird auf seine Religion, Gruppe, Kultur oder Weltanschauung reduziert."
+      "kurz": "",
+      "lang": "Jede Person spricht für sich selbst."
     },
     {
       "nr": 3,
-      "titel": "Keine Missionierung",
-      "kurz": "Eigene Überzeugungen dürfen geteilt, aber nicht aufgedrängt werden.",
-      "lang": "Eigene Überzeugungen dürfen geteilt, aber nicht aufgedrängt werden. Missionierung, Bekehrungsversuche und weltanschauliche Überredung sind nicht erlaubt."
+      "titel": "Keine Missionierung, kein Überreden",
+      "kurz": "",
+      "lang": "Eigene Überzeugungen dürfen geteilt, aber nicht aufgedrängt werden."
     },
     {
       "nr": 4,
-      "titel": "Ich-Perspektive",
-      "kurz": "Aus der eigenen Erfahrung sprechen.",
-      "lang": "Teilnehmende sprechen aus eigener Erfahrung."
+      "titel": "Sprechen aus der Ich-Perspektive",
+      "kurz": "",
+      "lang": "Aus der eigenen Erfahrung sprechen."
     },
     {
       "nr": 5,
       "titel": "Aktives Zuhören",
-      "kurz": "Erst verstehen, dann antworten.",
-      "lang": "Aufmerksam zuhören, andere ausreden lassen und versuchen, die Perspektive zu verstehen, bevor man antwortet."
+      "kurz": "",
+      "lang": "Erst verstehen, dann antworten."
     },
     {
       "nr": 6,
       "titel": "Fragen sind willkommen",
-      "kurz": "Ehrliche Fragen sind ausdrücklich erlaubt.",
-      "lang": "Ehrliche Fragen sind ausdrücklich erlaubt. Niemand ist verpflichtet, persönliche oder intime Fragen zu beantworten."
+      "kurz": "",
+      "lang": "Ehrliche Fragen sind erlaubt – persönliche Antworten bleiben freiwillig."
     },
     {
       "nr": 7,
       "titel": "Vertraulichkeit",
-      "kurz": "Persönliche Erfahrungen bleiben geschützt.",
-      "lang": "Persönliche Erfahrungen und Aussagen aus der Werkstatt werden ohne Zustimmung nicht nach außen getragen."
+      "kurz": "",
+      "lang": "Was in der Werkstatt geteilt wird, bleibt dort."
     },
     {
       "nr": 8,
-      "titel": "Keine Diskriminierung",
-      "kurz": "Diskriminierung, Abwertung und Menschenfeindlichkeit haben keinen Platz.",
+      "titel": "Diskriminierung hat keinen Platz",
+      "kurz": "",
       "lang": "Diskriminierung, Abwertung und Menschenfeindlichkeit haben keinen Platz."
     },
     {
       "nr": 9,
-      "titel": "Religiöse und weltanschauliche Praxis",
-      "kurz": "Religiöse und weltanschauliche Praxis wird respektiert.",
+      "titel": "Unterschiedliche religiöse und weltanschauliche Praxis wird respektiert",
+      "kurz": "",
       "lang": "Gebet, Stille, Fasten, Speiseregeln, Feiertage und Symbole werden respektiert."
     },
     {
       "nr": 10,
       "titel": "Freiwilligkeit und Grenzen",
-      "kurz": "Teilnahme an Gesprächen, Übungen und Ritualen ist freiwillig.",
+      "kurz": "",
       "lang": "Teilnahme an Gesprächen, Übungen und Ritualen ist freiwillig."
+    },
+    {
+      "nr": 11,
+      "titel": "Sensibler Umgang mit Sprache",
+      "kurz": "",
+      "lang": "Wertschätzende Sprache verwenden, bei Unsicherheit nachfragen."
+    },
+    {
+      "nr": 12,
+      "titel": "Privatsphäre und Körpergrenzen",
+      "kurz": "",
+      "lang": "Rückzugsräume und persönliche Gegenstände werden respektiert."
+    },
+    {
+      "nr": 13,
+      "titel": "Fotos, Videos und Social Media",
+      "kurz": "",
+      "lang": "Aufnahmen nur mit Zustimmung. Veröffentlichung nur mit Freigabe."
+    },
+    {
+      "nr": 14,
+      "titel": "Verantwortung für die Gemeinschaft",
+      "kurz": "",
+      "lang": "Pünktlichkeit, Verlässlichkeit und Rücksicht gehören zum gemeinsamen Rahmen."
+    },
+    {
+      "nr": 15,
+      "titel": "Konflikte werden angesprochen",
+      "kurz": "",
+      "lang": "Konflikte und Verletzungen werden nicht ignoriert."
+    },
+    {
+      "nr": 16,
+      "titel": "Leitungsteam und Schutzauftrag",
+      "kurz": "",
+      "lang": "Das Leitungsteam ist Ansprechpartner für Unsicherheiten, Konflikte und Grenzverletzungen."
+    },
+    {
+      "nr": 17,
+      "titel": "Gemeinsames Ziel",
+      "kurz": "",
+      "lang": "Unterschiede verstehen, Vorurteile abbauen, Respekt einüben."
     }
   ],
   "schutzAbschnitte": [
