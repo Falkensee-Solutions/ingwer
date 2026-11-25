@@ -3,7 +3,10 @@ export const KONTAKT_EMAIL = "werkstatt@forumdialog.org";
 export type KontaktWeg = "teilnehmen" | "institution" | "frage";
 
 export type MailtoFields = {
+  anrede?: string;
+  titel?: string;
   name?: string;
+  woher?: string;
   termin?: string;
   telefon?: string;
   ernaehrung?: string;
@@ -27,7 +30,9 @@ export function buildMailto(wegOrFields: KontaktWeg | MailtoFields, fieldsArg?: 
   if (weg === "teilnehmen") {
     subject = `Anmeldung: ${fields.termin ?? ""}`;
     lines = [
-      fields.name ? `Name: ${fields.name}` : null,
+      fields.anrede ? `Anrede: ${fields.anrede}` : null,
+      fields.titel ? `Titel: ${fields.titel}` : null,
+      fields.name ? `Vor- und Nachname: ${fields.name}` : null,
       fields.termin ? `Gewünschter Termin: ${fields.termin}` : null,
       fields.telefon ? `Telefon: ${fields.telefon}` : null,
       fields.ernaehrung ? `Ernährungswünsche oder Unverträglichkeiten: ${fields.ernaehrung}` : null,
@@ -36,6 +41,9 @@ export function buildMailto(wegOrFields: KontaktWeg | MailtoFields, fieldsArg?: 
   } else if (weg === "institution") {
     subject = `Anfrage Kooperation: ${fields.institution ?? ""}`;
     lines = [
+      fields.anrede ? `Anrede: ${fields.anrede}` : null,
+      fields.titel ? `Titel: ${fields.titel}` : null,
+      fields.name ? `Vor- und Nachname: ${fields.name}` : null,
       fields.institution ? `Institution: ${fields.institution}` : null,
       fields.ansprechperson ? `Ansprechperson: ${fields.ansprechperson}` : null,
       fields.format ? `Gewünschtes Format: ${fields.format}` : null,
@@ -46,7 +54,10 @@ export function buildMailto(wegOrFields: KontaktWeg | MailtoFields, fieldsArg?: 
   } else {
     subject = "Allgemeine Frage";
     lines = [
-      fields.name ? `Name: ${fields.name}` : null,
+      fields.anrede ? `Anrede: ${fields.anrede}` : null,
+      fields.titel ? `Titel: ${fields.titel}` : null,
+      fields.name ? `Vor- und Nachname: ${fields.name}` : null,
+      fields.woher ? `Woher kommen Sie?: ${fields.woher}` : null,
       fields.nachricht ? `Nachricht: ${fields.nachricht}` : null,
     ];
   }

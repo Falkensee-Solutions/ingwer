@@ -249,23 +249,36 @@ Ganz oben eine Auswahl mit drei Karten/Knöpfen: **„Worum geht es?“**
 
 Je nach Auswahl erscheinen nur die passenden Felder. Die Auswahl kann über die Adresse vorausgewählt werden (z. B. `/kontakt?weg=teilnehmen`, `?weg=institution`). Betreff der E-Mail je nach Weg: „Anmeldung: <Termin>“, „Anfrage Kooperation: <Institution>“, „Allgemeine Frage“.
 
+Bei allen drei Wegen stehen zuerst diese drei Felder:
+- **Anrede** (Pflichtfeld, Auswahl): Frau / Herr / Keine Anrede
+- **Titel** (optional, freies Feld) – Platzhaltertext: „z. B. Dr., Prof.“
+- **Vor- und Nachname** (Pflichtfeld)
+
+In der vorbereiteten E-Mail steht die Anrede mit, z. B. „Anrede: Frau“, „Titel: Dr.“.
+
 ### Weg 1: Ich möchte teilnehmen
-1. Name (Pflichtfeld)
-2. Gewünschter Termin (Auswahl aus den Terminen mit „Anmeldung: ja“ in `Content/termine.md`)
-3. Telefon (optional)
+Nach Anrede, Titel und Name:
+1. Gewünschter Termin (Pflichtfeld, Auswahl aus den Terminen mit „Anmeldung: ja“ in `Content/termine.md`)
+2. Telefon (optional)
+3. Nachricht (optional)
 4. Ernährungswünsche oder Unverträglichkeiten (optional)
-5. Nachricht (optional)
+   Kleiner Hinweistext direkt unter dem Feld:
+   „Wir bemühen uns, Ernährungswünsche und Unverträglichkeiten zu berücksichtigen, können dies aber nicht in jedem Fall garantieren. Bei schweren Allergien sprechen Sie uns bitte vorab direkt an.“
+
+Hinweis-Kasten direkt über dem Absende-Knopf (gut sichtbar, z. B. mit Info-Symbol):
+„Sie können doch nicht teilnehmen? Bitte geben Sie uns so früh wie möglich Bescheid, per E-Mail an werkstatt@forumdialog.org. So kann Ihr Platz an eine andere Person gehen.“
 
 ### Weg 2: Wir sind eine Institution
+Nach Anrede, Titel und Name (= Ansprechperson):
 1. Institution (Pflichtfeld)
-2. Ansprechperson
-3. Gewünschtes Format
-4. Ungefährer Zeitraum – Platzhaltertext: „zum Beispiel Herbst 2027“
-5. Anzahl Teilnehmende – Platzhaltertext: „zum Beispiel 20“
-6. Anliegen
+2. Gewünschtes Format
+3. Ungefährer Zeitraum – Platzhaltertext: „zum Beispiel Herbst 2027“
+4. Anzahl Teilnehmende – Platzhaltertext: „zum Beispiel 20“
+5. Anliegen
 
 ### Weg 3: Ich habe eine allgemeine Frage
-1. Name
+Nach Anrede, Titel und Name:
+1. Woher kommen Sie? (optional) – Platzhaltertext: „z. B. Hochschule, Gemeinde, Verein, Schule“
 2. Nachricht (Pflichtfeld)
 
 ---
