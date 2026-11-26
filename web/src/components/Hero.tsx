@@ -60,7 +60,7 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
           image && !centered && !logo && "grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
         )}
       >
-        <div className={cn("w-full max-w-3xl", centered && "max-w-[42.5rem] text-center")}>
+        <div className={cn("w-full max-w-[780px]", centered && "max-w-[42.5rem] text-center")}>
           {eyebrow ? (
             <p className="eyebrow mb-6 inline-flex items-center gap-2">
               <span
@@ -73,7 +73,7 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
           {logo ? (
             <div
               data-home-hero-logo
-              className="mb-7 w-full max-w-[520px]"
+              className="mb-8 w-full"
             >
               <Image
                 src={logo.src}
@@ -101,7 +101,7 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
             </p>
           ) : null}
           {lead ? (
-            <div className="hero-lead mt-7 max-w-2xl space-y-4 text-left text-lg leading-relaxed text-[color:var(--color-ink-soft)] md:text-xl">
+            <div className="hero-lead mt-0 w-full space-y-4 text-left text-lg leading-relaxed text-[color:var(--color-ink-soft)] md:text-xl">
               {lead}
             </div>
           ) : null}

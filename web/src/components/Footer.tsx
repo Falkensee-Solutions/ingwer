@@ -16,7 +16,7 @@ const KOOPERATIONSPARTNER = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-[color:var(--color-line)] bg-[color:var(--color-bg)]">
+    <footer className="site-footer mt-24 border-t border-[color:var(--color-line)] bg-[color:var(--color-bg)]">
       <div className="mx-auto w-full max-w-[68.75rem] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_0.8fr_0.8fr] md:gap-12">
           <div className="space-y-9">
@@ -60,17 +60,17 @@ export function Footer() {
 
             <section>
               <p className="eyebrow">Förderung</p>
-              <div className="mt-4 flex h-20 items-center justify-start">
+              <div className="mt-4 flex h-16 items-center justify-center rounded-xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-5 py-2">
                 <Image
                   src="/logos/senat-berlin.png"
                   alt="Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusammenhalt"
                   width={192}
                   height={80}
                   unoptimized
-                  className="h-full w-full max-w-48 object-contain object-left"
+                  className="h-full w-full object-contain"
                 />
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
+              <p className="mt-3 text-sm leading-relaxed text-[color:var(--color-ink-muted)]">
                 Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusammenhalt
               </p>
             </section>

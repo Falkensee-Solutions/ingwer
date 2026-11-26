@@ -150,6 +150,13 @@
   hyphens: auto;
 }
 
+.site-footer,
+.site-footer * {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
 /* Skript-Akzent für Claim-/Subtitle-Zeilen („Lernen durch Begegnung“). */
 .script-claim {
   font-family: var(--font-sans);
@@ -295,7 +302,8 @@
     details *,
     figure *,
     li *,
-    .termin-card *
+    .termin-card *,
+    footer *
   )) {
     text-align: justify;
     hyphens: auto;
