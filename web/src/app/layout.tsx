@@ -3,7 +3,7 @@ import { Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getArchivJahreFuerKacheln } from "@/lib/archiv";
+import { getArchivJahrKandidaten } from "@/lib/archiv";
 import { SITE } from "@/lib/site";
 
 const nunitoSans = Nunito_Sans({
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Zum Hauptinhalt springen
         </a>
-        <Header archivJahre={getArchivJahreFuerKacheln()} />
+        <Header archivJahrKandidaten={getArchivJahrKandidaten()} />
         <main id="main">{children}</main>
         <Footer />
       </body>

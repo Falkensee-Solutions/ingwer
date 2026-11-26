@@ -29,6 +29,11 @@ export type ArchivEintrag = {
   fotos: ArchivFoto[];
 };
 
+export type ArchivJahrKandidat = {
+  jahr: string;
+  endDatum: string;
+};
+
 const BILDER_ENDUNGEN = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
 
 function getBildPfade(directory: string, publicDir: string): string[] {
@@ -155,14 +160,8 @@ export function getArchivJahreAusTerminen(): string[] {
   return [...new Set(getArchivEintraege().map((eintrag) => eintrag.jahr))].sort((a, b) => b.localeCompare(a));
 }
 
-export function getArchivJahreFuerKacheln(): string[] {
-  const archiveDirectory = join(process.cwd(), "src/app/archiv");
-  const vorhandeneJahre = existsSync(archiveDirectory)
-    ? readdirSync(archiveDirectory, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && /^\d{4}$/.test(entry.name) && entry.name !== "2024")
-        .map((entry) => entry.name)
-    : [];
-  return [...new Set([...getArchivJahreAusTerminen(), ...vorhandeneJahre])].sort((a, b) => b.localeCompare(a));
+export function getArchivJahrKandidaten(): ArchivJahrKandidat[] {
+  return getArchivEintraege().map(({ jahr, endDatum }) => ({ jahr, endDatum }));
 }
 
 export function getDynamischeArchivJahre(): string[] {

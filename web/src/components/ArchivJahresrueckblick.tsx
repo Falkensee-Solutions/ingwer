@@ -1,19 +1,8 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { ArchivGalerie } from "./ArchivGalerie";
 import type { ArchivEintrag } from "@/lib/archiv";
-
-function heutigesDatumInBerlin(): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Berlin",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-  return `${values.year}-${values.month}-${values.day}`;
-}
 
 function archivEintragKey(eintrag: ArchivEintrag, index: number): string {
   return `${eintrag.jahr}-${eintrag.datum}-${eintrag.titel ?? index}`;
@@ -37,27 +26,33 @@ function ArchivEintragKarte({
         aria-expanded={offen}
         aria-controls={detailsId}
         onClick={onToggle}
-        className="flex w-full cursor-pointer items-center justify-between gap-5 rounded-2xl p-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-primary)]"
+        className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-primary)]"
       >
         <span className="min-w-0">
+          <span className="block text-[0.85rem] font-semibold tracking-[0.06em] text-[#c75548]">
+            {eintrag.datum}
+            {eintrag.art ? ` · ${eintrag.art}` : ""}
+          </span>
           {eintrag.titel ? (
             <span
               role="heading"
               aria-level={3}
-              className="display-title block text-2xl text-[color:var(--color-ink)]"
+              className="mt-1 block text-[1.15rem] font-bold leading-[1.3] normal-case text-[color:var(--color-ink)] sm:text-[1.3rem]"
             >
               {eintrag.titel}
             </span>
           ) : null}
-          <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[color:var(--color-ink-soft)]">
-            {eintrag.datum ? <span>{eintrag.datum}</span> : null}
-            {eintrag.art ? <span>{eintrag.art}</span> : null}
-            {eintrag.ort ? <span>{eintrag.ort}</span> : null}
-          </span>
+          {eintrag.ort ? (
+            <span className="mt-1 block text-sm text-[color:var(--color-ink-muted)]">
+              {eintrag.ort}
+            </span>
+          ) : null}
         </span>
         <span
           aria-hidden="true"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[color:var(--color-primary)] text-xl leading-none text-white"
+          className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border-[1.5px] border-[#c75548] text-lg leading-none ${
+            offen ? "bg-[#c75548] text-white" : "bg-white text-[#c75548]"
+          }`}
         >
           {offen ? "−" : "+"}
         </span>
@@ -69,7 +64,7 @@ function ArchivEintragKarte({
         className={`termin-card__details ${offen ? "termin-card__details--open" : ""}`}
       >
         <div className="termin-card__details-inner">
-          <div className="px-6 pb-6">
+          <div className="px-4 pb-4">
             {eintrag.zusammenarbeit ? (
               <p className="mt-4 text-[color:var(--color-ink)]">
                 <span className="font-semibold">In Zusammenarbeit mit:</span>{" "}
@@ -135,16 +130,9 @@ function ArchivEintragKarte({
 }
 
 export function ArchivJahresrueckblick({ eintraege }: { eintraege: ArchivEintrag[] }) {
-  const [vergangene, setVergangene] = useState<ArchivEintrag[] | null>(null);
   const [offeneEintraege, setOffeneEintraege] = useState<Set<string>>(() => new Set());
   const listeId = useId();
-
-  useEffect(() => {
-    const heute = heutigesDatumInBerlin();
-    setVergangene(eintraege.filter((eintrag) => eintrag.endDatum <= heute));
-  }, [eintraege]);
-
-  if (vergangene === null) return null;
+  const vergangene = eintraege;
   const alleOffen =
     vergangene.length > 0 &&
     vergangene.every((eintrag, index) => offeneEintraege.has(archivEintragKey(eintrag, index)));
@@ -179,7 +167,7 @@ export function ArchivJahresrueckblick({ eintraege }: { eintraege: ArchivEintrag
       {vergangene.length === 0 ? (
         <p className="text-lg text-[color:var(--color-ink-soft)]">Rückblick folgt.</p>
       ) : (
-        <div id={listeId} className="space-y-7">
+        <div id={listeId} className="space-y-4">
           {vergangene.map((eintrag, index) => {
             const key = archivEintragKey(eintrag, index);
             return (

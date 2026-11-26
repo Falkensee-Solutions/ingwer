@@ -6,6 +6,8 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { MAIN_NAV, SECONDARY_NAV, type NavItem } from "@/lib/site";
 import { cn } from "@/lib/cn";
+import type { ArchivJahrKandidat } from "@/lib/archiv";
+import { getVergangeneArchivJahre } from "@/lib/archivDatum";
 
 function isHrefActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
@@ -77,7 +79,7 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
       <li>
         <Link
           href={item.href}
-          aria-current={active ? "page" : undefined}
+          aria-current={pathname === item.href ? "page" : undefined}
           className={cn(
             "relative inline-flex items-center rounded-full px-3 py-2 text-[0.88rem] font-medium no-underline transition-colors xl:px-3.5 xl:text-[0.92rem]",
             active
@@ -104,31 +106,43 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="true"
-        onClick={() => setOpen(true)}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            event.preventDefault();
-            setOpen(true);
-            requestAnimationFrame(() => {
-              const items = ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]');
-              items?.[event.key === "ArrowDown" ? 0 : items.length - 1]?.focus();
-            });
-          }
-        }}
-        className={cn(
-          "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[0.88rem] font-medium no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)] xl:px-3.5 xl:text-[0.92rem]",
-          active || open
-            ? "text-[color:var(--color-primary)]"
-            : "text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]"
-        )}
-      >
-        {item.label}
-        <ChevronDown className={cn("transition-transform duration-200", open && "rotate-180")} />
-      </button>
+      <div className="inline-flex items-center">
+        <Link
+          href={item.href}
+          aria-current={pathname === item.href ? "page" : undefined}
+          className={cn(
+            "relative inline-flex items-center rounded-full px-3 py-2 text-[0.88rem] font-medium no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)] xl:px-3.5 xl:text-[0.92rem]",
+            active || open
+              ? "text-[color:var(--color-primary)]"
+              : "text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]"
+          )}
+        >
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          aria-label={`${item.label} Jahre`}
+          aria-expanded={open}
+          aria-haspopup="true"
+          onClick={() => setOpen((currentlyOpen) => !currentlyOpen)}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              setOpen(true);
+              requestAnimationFrame(() => {
+                const items = ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]');
+                items?.[event.key === "ArrowDown" ? 0 : items.length - 1]?.focus();
+              });
+            }
+          }}
+          className={cn(
+            "inline-flex h-9 w-8 items-center justify-center rounded-full text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)]",
+            open && "text-[color:var(--color-primary)]"
+          )}
+        >
+          <ChevronDown className={cn("transition-transform duration-200", open && "rotate-180")} />
+        </button>
+      </div>
       {open && (
         <ul
           role="menu"
@@ -173,23 +187,29 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
   );
 }
 
-export function Header({ archivJahre }: { archivJahre: string[] }) {
+export function Header({
+  archivJahrKandidaten,
+}: {
+  archivJahrKandidaten: ArchivJahrKandidat[];
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [showHeaderLogo, setShowHeaderLogo] = useState(pathname !== "/");
+  const [archivJahre, setArchivJahre] = useState<string[]>([]);
   const isHomePage = pathname === "/";
 
+  useEffect(() => {
+    setArchivJahre(getVergangeneArchivJahre(archivJahrKandidaten));
+  }, [archivJahrKandidaten]);
+
   const navItems = MAIN_NAV.map((item) =>
-    item.href === "/archiv"
+    item.href === "/archiv" && archivJahre.length > 0
       ? {
           ...item,
-          children: [
-            { href: "/archiv", label: "Übersicht" },
-            ...archivJahre.map((jahr) => ({ href: `/archiv/${jahr}`, label: jahr })),
-          ],
+          children: archivJahre.map((jahr) => ({ href: `/archiv/${jahr}`, label: jahr })),
         }
-      : item
+      : item,
   );
   const allNavItems = [...navItems, ...SECONDARY_NAV];
 
@@ -335,28 +355,35 @@ export function Header({ archivJahre }: { archivJahre: string[] }) {
                   const expanded = mobileExpanded === item.href;
                   return (
                     <li key={item.href}>
-                      <button
-                        type="button"
-                        aria-expanded={expanded}
-                        aria-haspopup="true"
-                        onClick={() =>
-                          setMobileExpanded(expanded ? null : item.href)
-                        }
-                        className={cn(
-                          "flex w-full items-center justify-between rounded-md px-3 py-2.5 text-base font-medium",
-                          active
-                            ? "text-[color:var(--color-primary)]"
-                            : "text-[color:var(--color-ink)]"
-                        )}
-                      >
-                        {item.label}
-                        <ChevronDown
+                      <div className="flex items-center rounded-md">
+                        <Link
+                          href={item.href}
+                          aria-current={pathname === item.href ? "page" : undefined}
                           className={cn(
-                            "transition-transform duration-200",
-                            expanded && "rotate-180"
+                            "flex-1 rounded-md px-3 py-2.5 text-base font-medium no-underline",
+                            active
+                              ? "text-[color:var(--color-primary)]"
+                              : "text-[color:var(--color-ink)]"
                           )}
-                        />
-                      </button>
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label={`${item.label} Jahre`}
+                          aria-expanded={expanded}
+                          aria-haspopup="true"
+                          onClick={() => setMobileExpanded(expanded ? null : item.href)}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[color:var(--color-ink-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)]"
+                        >
+                          <ChevronDown
+                            className={cn(
+                              "transition-transform duration-200",
+                              expanded && "rotate-180"
+                            )}
+                          />
+                        </button>
+                      </div>
                       {expanded && (
                         <ul className="ml-4 flex flex-col gap-0.5 pb-1">
                           {item.children.map((child) => {
