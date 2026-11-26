@@ -42,7 +42,6 @@ export default function WerkstattPlanenPage() {
       <Hero
         titel="Werkstatt planen"
         claim="Gemeinsam eine Interreligiöse Werkstatt gestalten"
-        centered
         lead="Sie möchten mit Ihrer Gemeinde, Schule, Hochschule oder Einrichtung eine Interreligiöse Werkstatt durchführen? Wir begleiten Sie von der ersten Idee bis zur Durchführung."
         ctas={[{ href: "/kontakt?weg=institution", label: "Anfrage stellen", variant: "primary" }]}
       />

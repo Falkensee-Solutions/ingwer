@@ -144,6 +144,12 @@
   content: "";
 }
 
+.hero-lead p,
+.format-copy {
+  text-align: justify;
+  hyphens: auto;
+}
+
 /* Skript-Akzent für Claim-/Subtitle-Zeilen („Lernen durch Begegnung“). */
 .script-claim {
   font-family: var(--font-sans);

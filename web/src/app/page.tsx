@@ -325,7 +325,7 @@ export default function Home() {
             Glaubensrichtungen zusammen. Sie bildet den Höhepunkt des Projektes im
             Anschluss an die vorbereitenden Workshops.
           </p>
-          <div className="mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">
+          <div className="format-copy mt-7 space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">
             <p>
               Teilnehmende verbringen mehrere Tage miteinander, teilen
               Alltagssituationen, erleben religiöse und spirituelle Praxis nebeneinander

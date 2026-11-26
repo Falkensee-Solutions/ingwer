@@ -21,7 +21,10 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
   return (
     <section
       aria-labelledby="hero-titel"
-      className="relative overflow-hidden border-b border-[color:var(--color-line)]/70 bg-[color:var(--color-bg)]"
+      className={cn(
+        "relative",
+        !image && "overflow-hidden border-b border-[color:var(--color-line)]/70 bg-[color:var(--color-bg)]"
+      )}
     >
       {!centered && !logo ? (
         <>
@@ -148,7 +151,7 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
               height={logo || centered ? 493 : 700}
               priority
               unoptimized
-              className={cn("h-auto w-full object-contain", !logo && "rounded-[2rem]")}
+              className="h-auto w-full object-contain"
             />
           </div>
         ) : null}

@@ -226,7 +226,7 @@ Zeilen mit `[folgt]` werden NICHT angezeigt.
 
 **Projektleitung**
 - Dr. Erkam Cebi
-  - Funktion: Projektleiter
+  - Funktion: Projektleiter und Geschäftsführer
   - Institution: Forum Dialog e.V.
 
 **Projektmitarbeitende**
