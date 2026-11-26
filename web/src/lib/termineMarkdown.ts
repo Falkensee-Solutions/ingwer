@@ -133,6 +133,15 @@ function setTerminField(termin: TerminEintrag, key: string, value: string) {
   }
 }
 
+function materialDateiAusZeile(value: string): { name: string; dateiname: string } | undefined {
+  const materialDatei = value.match(/^\s*(?:[-*]\s*)?([^|]+?)\s*\|\s*(.+?)\s*$/);
+  if (!materialDatei) return undefined;
+  const [, name, dateiname] = materialDatei;
+  const cleanName = vorhandenerWert(name);
+  const cleanDateiname = vorhandenerWert(dateiname);
+  return cleanName && cleanDateiname ? { name: cleanName, dateiname: cleanDateiname } : undefined;
+}
+
 export function getTerminReihen(): TerminReihe[] {
   const markdown = readFileSync(join(process.cwd(), "../Content/termine.md"), "utf8");
   const reihen: TerminReihe[] = [];
@@ -164,15 +173,8 @@ export function getTerminReihen(): TerminReihe[] {
     const field = line.match(/^- \*\*(.+?):\*\*\s*(.*)$/);
     if (!field) {
       if (aktuellerTermin && materialZeilenAktiv) {
-        const materialDatei = line.match(/^\s*(?:[-*]\s*)?([^|]+?)\s*\|\s*(.+?)\s*$/);
-        if (materialDatei) {
-          const [, name, dateiname] = materialDatei;
-          const cleanName = vorhandenerWert(name);
-          const cleanDateiname = vorhandenerWert(dateiname);
-          if (cleanName && cleanDateiname) {
-            aktuellerTermin.materialDateien.push({ name: cleanName, dateiname: cleanDateiname });
-          }
-        }
+        const materialDatei = materialDateiAusZeile(line);
+        if (materialDatei) aktuellerTermin.materialDateien.push(materialDatei);
       }
       continue;
     }
@@ -180,6 +182,13 @@ export function getTerminReihen(): TerminReihe[] {
     if (aktuellerTermin) {
       materialZeilenAktiv = field[1] === "Material";
       setTerminField(aktuellerTermin, field[1], field[2]);
+      if (field[1] === "Material") {
+        const materialDatei = materialDateiAusZeile(field[2]);
+        if (materialDatei) {
+          aktuellerTermin.material = undefined;
+          aktuellerTermin.materialDateien.push(materialDatei);
+        }
+      }
     } else if (aktuelleReihe) {
       const value = vorhandenerWert(field[2]);
       if (field[1] === "In Zusammenarbeit mit") aktuelleReihe.zusammenarbeit = value;
