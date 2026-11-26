@@ -418,20 +418,173 @@ details[open] .faq-toggle::after {
 
 .termin-card {
   position: relative;
+  min-height: 100%;
+}
+
+.termin-card--past {
+  background: #f3f1ee;
+  color: var(--color-ink-muted);
+}
+
+.termin-card--workshop {
+  background: #fffaf3;
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.termin-card--werkstatt {
+  background: #85beb6;
+  color: var(--color-ink);
+}
+
+.termin-card__date {
+  color: inherit;
+  font-size: clamp(1.75rem, 2.4vw, 2rem);
+  font-weight: 300;
+}
+
+.termin-card__title {
+  color: inherit;
+}
+
+.termin-card__meta {
+  color: inherit;
+}
+
+.termin-card--workshop .termin-card__date,
+.termin-card--workshop .termin-card__title {
+  color: #c75548;
+}
+
+.termin-card--workshop .termin-card__title,
+.termin-card--werkstatt .termin-card__title {
+  text-transform: uppercase;
+}
+
+.termin-card--workshop .termin-card__time {
+  color: #7a5a8c;
+}
+
+.termin-card--workshop .termin-card__place {
+  color: color-mix(in srgb, var(--color-sage) 55%, var(--color-ink));
+}
+
+.termin-card__register {
+  background: #c75548;
+}
+
+.termin-card__register--werkstatt,
+.termin-card__register--werkstatt:hover {
+  background: #161614;
+}
+
+.termin-card__flyer {
+  color: #c75548;
+}
+
+.termin-card--past .termin-card__flyer,
+.termin-card--past .termin-card__flyer:hover {
+  color: inherit;
+}
+
+.termin-card--next {
+  border: 2px solid #c75548;
+}
+
+.termin-card__next-label {
+  background: #c75548;
+  color: #ffffff;
+}
+
+.termin-card__details-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.termin-card__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms ease, opacity 240ms ease;
+}
+
+.termin-card__details--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.termin-card__details-inner {
+  min-height: 0;
   overflow: hidden;
 }
 
-.termin-card::before {
+.termin-card__detail-fields {
+  color: inherit;
+}
+
+.termin-timeline {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.termin-timeline::before {
   position: absolute;
-  inset: 0 0 auto;
-  height: 0.45rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.55rem;
+  width: 1px;
+  background: #e3ddd4;
   content: "";
 }
 
-.termin-card--0::before { background: var(--color-lavender); }
-.termin-card--1::before { background: var(--color-orange); }
-.termin-card--2::before { background: var(--color-sage); }
-.termin-card--3::before { background: var(--color-accent); }
+.termin-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.termin-timeline__dot {
+  z-index: 1;
+  justify-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 1.5rem;
+  border: 2px solid #c75548;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.termin-timeline__item--past .termin-timeline__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: 1.5625rem;
+  border-color: #c9c3ba;
+  background: #c9c3ba;
+}
+
+.termin-timeline__item--next .termin-timeline__dot {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 1.25rem;
+  border: 3px solid #ffffff;
+  background: #c75548;
+  box-shadow: 0 0 0 2px #c75548;
+}
+
+.termin-timeline__item--werkstatt .termin-timeline__dot {
+  border-color: #85beb6;
+}
 
 .brand-squiggle {
   display: inline-block;

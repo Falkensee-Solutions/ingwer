@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { withBasePath } from "@/lib/basePath";
@@ -41,13 +41,23 @@ function anmeldungHref(titel: string): string {
 function TerminKarte({
   termin,
   heute,
-  farbvariante,
+  istNaechster,
+  zusammenarbeit,
 }: {
   termin: TerminEintrag;
   heute: string;
-  farbvariante: number;
+  istNaechster: boolean;
+  zusammenarbeit?: string;
 }) {
+  const [detailsGeoeffnet, setDetailsGeoeffnet] = useState(false);
+  const detailsId = useId();
   const vergangen = terminIstVergangen(termin, heute);
+  const istWerkstatt = termin.art?.toLocaleLowerCase("de-DE") === "werkstatt";
+  const label = (() => {
+    if (vergangen) return termin.art ? `${termin.art} · Rückblick` : "Rückblick";
+    if (istWerkstatt) return "Werkstatt · Höhepunkt";
+    return termin.art;
+  })();
   const flyerPfad = termin.flyer?.startsWith("web/public/")
     ? `/${termin.flyer.slice("web/public/".length)}`
     : termin.flyer?.startsWith("/")
@@ -56,79 +66,54 @@ function TerminKarte({
 
   return (
     <article
-      className={`termin-card termin-card--${farbvariante} relative ml-3 rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-5 pt-7 shadow-[var(--shadow-card)] sm:ml-5 sm:p-6 sm:pt-8`}
+      className={`termin-card ${
+        vergangen
+          ? "termin-card--past"
+          : istWerkstatt
+            ? "termin-card--werkstatt"
+            : "termin-card--workshop"
+      } ${istNaechster ? "termin-card--next" : ""} flex flex-col rounded-[16px] p-5 sm:p-6`}
     >
-      <span
-        aria-hidden="true"
-        className={`absolute -left-[1.65rem] top-8 h-3 w-3 rounded-full border-2 border-[color:var(--color-bg)] sm:-left-[2.15rem] ${
-          termin.art === "Werkstatt"
-            ? "bg-[color:var(--color-accent)]"
-            : "bg-[color:var(--color-primary)]"
-        }`}
-      />
-      <div className="flex flex-wrap items-center gap-2">
-        {termin.art ? (
-          <span className="rounded-full bg-[color:var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[color:var(--color-primary-ink)]">
-            {termin.art}
-          </span>
-        ) : null}
-        {vergangen ? (
-          <span className="rounded-full bg-[color:var(--color-surface-alt)] px-3 py-1 text-xs font-semibold text-[color:var(--color-ink-muted)]">
-            Rückblick
-          </span>
-        ) : null}
-      </div>
-      <p className="mt-2 text-2xl font-light leading-tight text-[color:var(--color-accent-hover)] sm:text-3xl">
+      {istNaechster ? (
+        <span className="termin-card__next-label mb-3 self-start rounded-full px-3 py-1 text-xs font-bold">
+          Nächster Termin →
+        </span>
+      ) : null}
+      {label ? (
+        <span className="termin-card__label text-xs font-semibold">
+          {label}
+        </span>
+      ) : null}
+      <p className="termin-card__date mt-3 leading-tight">
         {datumAnzeigen(termin)}
       </p>
 
       {termin.titel ? (
-        <h3 className="mt-3 text-xl font-bold text-[color:var(--color-ink)]">
+        <h3 className="termin-card__title mt-3 text-xl font-extrabold">
           {termin.titel}
         </h3>
       ) : null}
 
-      <dl className="mt-3 space-y-1.5 text-sm text-[color:var(--color-ink-soft)]">
+      <dl className="termin-card__meta mt-3 space-y-1.5 text-sm">
         {termin.zeit ? (
-          <div><dt className="inline font-semibold">Uhrzeit: </dt><dd className="inline">{termin.zeit}</dd></div>
+          <div className="termin-card__time">
+            <dt className="inline font-semibold">Uhrzeit: </dt>
+            <dd className="inline font-semibold">{termin.zeit}</dd>
+          </div>
         ) : null}
         {termin.ort ? (
-          <div><dt className="inline font-semibold">Ort: </dt><dd className="inline">{termin.ort}</dd></div>
-        ) : null}
-        {termin.zielgruppe ? (
-          <div><dt className="inline font-semibold">Zielgruppe: </dt><dd className="inline">{termin.zielgruppe}</dd></div>
+          <div className="termin-card__place">
+            <dt className="inline font-semibold">Ort: </dt>
+            <dd className="inline font-semibold">{termin.ort}</dd>
+          </div>
         ) : null}
       </dl>
 
-      {termin.programm.length > 0 ? (
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Programm">
-          {termin.programm.map((punkt) => (
-            <li
-              key={punkt}
-              className="rounded-full border border-[color:var(--color-line)] bg-[color:var(--color-bg)] px-3 py-1 text-xs text-[color:var(--color-ink-soft)]"
-            >
-              {punkt}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {termin.details ? (
-        <p className="mt-4 text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
-          {termin.details}
-        </p>
-      ) : null}
-      {termin.hinweis ? (
-        <p className="mt-4 rounded-lg bg-[color:var(--color-bg)]/80 px-3.5 py-2.5 text-sm leading-relaxed text-[color:var(--color-ink-soft)]">
-          {termin.hinweis}
-        </p>
-      ) : null}
-
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap gap-3">
         {!vergangen && termin.anmeldung && termin.titel ? (
           <Link
             href={anmeldungHref(termin.titel)}
-            className="inline-flex items-center rounded-full bg-[color:var(--color-accent)] px-4 py-2 text-sm font-bold text-white no-underline hover:bg-[color:var(--color-accent-hover)]"
+            className={`termin-card__register inline-flex items-center rounded-full px-4 py-2 text-sm font-bold text-white no-underline ${istWerkstatt ? "termin-card__register--werkstatt" : ""}`}
           >
             Anmelden
           </Link>
@@ -138,11 +123,69 @@ function TerminKarte({
             href={withBasePath(flyerPfad)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-[color:var(--color-primary)] px-4 py-2 text-sm font-semibold text-[color:var(--color-primary)] no-underline hover:bg-[color:var(--color-primary-soft)]"
+            className="termin-card__flyer inline-flex items-center px-2 py-2 text-sm font-semibold no-underline"
           >
             Flyer ansehen
           </a>
         ) : null}
+      </div>
+
+      <button
+        type="button"
+        aria-expanded={detailsGeoeffnet}
+        aria-controls={detailsId}
+        onClick={() => setDetailsGeoeffnet((geoeffnet) => !geoeffnet)}
+        className="termin-card__details-toggle mt-3 self-start text-sm font-semibold"
+      >
+        Details {detailsGeoeffnet ? "ausblenden −" : "anzeigen +"}
+      </button>
+      <div
+        id={detailsId}
+        aria-hidden={!detailsGeoeffnet}
+        className={`termin-card__details ${
+          detailsGeoeffnet ? "termin-card__details--open" : ""
+        }`}
+      >
+        <div className="termin-card__details-inner">
+          <dl className="termin-card__detail-fields mt-4 space-y-3 text-sm leading-relaxed">
+            {termin.programm.length > 0 ? (
+              <div>
+                <dt className="font-bold">Programm</dt>
+                <dd>
+                  <ul className="mt-1 list-disc space-y-1 pl-5">
+                    {termin.programm.map((punkt) => (
+                      <li key={punkt}>{punkt}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ) : null}
+            {termin.zielgruppe ? (
+              <div>
+                <dt className="inline font-bold">Zielgruppe: </dt>
+                <dd className="inline">{termin.zielgruppe}</dd>
+              </div>
+            ) : null}
+            {termin.hinweis ? (
+              <div>
+                <dt className="inline font-bold">Hinweis: </dt>
+                <dd className="inline">{termin.hinweis}</dd>
+              </div>
+            ) : null}
+            {termin.details ? (
+              <div>
+                <dt className="inline font-bold">Details: </dt>
+                <dd className="inline">{termin.details}</dd>
+              </div>
+            ) : null}
+            {zusammenarbeit ? (
+              <div>
+                <dt className="inline font-bold">In Zusammenarbeit mit: </dt>
+                <dd className="inline">{zusammenarbeit}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </div>
       </div>
     </article>
   );
@@ -180,30 +223,50 @@ export function TermineReihen({ reihen }: { reihen: TerminReihe[] }) {
       if (!b.naechsterTermin?.startDatum) return -1;
       return a.naechsterTermin.startDatum.localeCompare(b.naechsterTermin.startDatum);
     });
+  const naechsterTermin =
+    heute === null
+      ? undefined
+      : sichtbareReihen
+          .flatMap((reihe) => reihe.termine)
+          .reduce<TerminEintrag | undefined>((bisherigerNaechster, termin) => {
+            if (
+              !termin.startDatum ||
+              terminIstVergangen(termin, heute)
+            ) {
+              return bisherigerNaechster;
+            }
+            if (
+              !bisherigerNaechster?.startDatum ||
+              termin.startDatum < bisherigerNaechster.startDatum
+            ) {
+              return termin;
+            }
+            return bisherigerNaechster;
+          }, undefined);
 
   return (
     <section
       id="aktuelle-termine"
       aria-labelledby="aktuelle-termine-titel"
-      className="border-y border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)]"
+      className="bg-white"
     >
       <Container padding="lg">
         <h2
           id="aktuelle-termine-titel"
-          className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+          className="text-xs font-bold uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-sage)_55%,var(--color-ink))]"
         >
           Aktuelle Termine
         </h2>
-        <div className="mt-8 space-y-5">
+        <div className="mt-6 space-y-3">
           {sichtbareReihen.map((reihe, index) => (
             <details
               key={reihe.titel}
               open={index === 0}
-              className="group rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-5 sm:p-7"
+              className="group rounded-2xl border border-[color:var(--color-line)] bg-white p-4 sm:p-5"
             >
               <summary className="flex cursor-pointer list-none items-start justify-between gap-5 [&::-webkit-details-marker]:hidden">
                 <span>
-                  <span className="block text-xl font-bold text-[color:var(--color-ink)]">
+                  <span className="block text-2xl font-bold text-[color:var(--color-ink)] sm:text-3xl">
                     {reihe.titel}
                   </span>
                   {reihe.zusammenarbeit ? (
@@ -217,24 +280,36 @@ export function TermineReihen({ reihen }: { reihen: TerminReihe[] }) {
                     </span>
                   ) : null}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="mt-1 text-[color:var(--color-ink-muted)] transition-transform group-open:rotate-180"
-                >
-                  ▾
-                </span>
+                <span aria-hidden="true" className="faq-toggle mt-2" />
               </summary>
-              <div className="mt-6 border-l-2 border-dashed border-[color:var(--color-line)] pl-5 sm:pl-7">
-                <div className="space-y-4">
+              <div className="mt-6">
+                <ol className="termin-timeline">
                   {reihe.termine.map((termin, terminIndex) => (
-                    <TerminKarte
+                    <li
                       key={`${termin.datum}-${termin.titel ?? terminIndex}`}
-                      termin={termin}
-                      heute={heute ?? "0000-00-00"}
-                      farbvariante={index % 4}
-                    />
+                      className={`termin-timeline__item ${
+                        terminIstVergangen(termin, heute ?? "0000-00-00")
+                          ? "termin-timeline__item--past"
+                          : termin === naechsterTermin
+                            ? "termin-timeline__item--next"
+                            : termin.art?.toLocaleLowerCase("de-DE") === "werkstatt"
+                              ? "termin-timeline__item--werkstatt"
+                              : "termin-timeline__item--workshop"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="termin-timeline__dot"
+                      />
+                      <TerminKarte
+                        termin={termin}
+                        heute={heute ?? "0000-00-00"}
+                        istNaechster={termin === naechsterTermin}
+                        zusammenarbeit={reihe.zusammenarbeit}
+                      />
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
             </details>
           ))}
