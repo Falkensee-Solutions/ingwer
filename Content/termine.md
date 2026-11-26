@@ -125,6 +125,16 @@
   07-gespraech-kleingruppe.jpg | Gespräch in der Kleingruppe
   08-gespraechsrunde.jpg | Gesprächsrunde
   09-stadtkirche.jpg | Besuch der Stadtkirche
+  10-gedenkstaette-hof.jpg | Rundgang über das Gelände der Gedenkstätte
+  11-podium-nah.jpg | Podiumsdiskussion
+  12-grillen.jpg | Grillabend
+  13-grillvorbereitung-mais.jpg | Gemeinsame Vorbereitung des Grillabends
+  14-grillvorbereitung-spiesse.jpg | Gemeinsame Vorbereitung des Grillabends
+  15-gruppenfoto-stadtkirche.jpg | Gruppenfoto vor der Stadtkirche
+  16-gottesdienst-friedenssonntag.jpg | Gottesdienst zum Friedenssonntag
+  17-plenum-buecher.jpg | Austausch im Plenum
+  18-ausstellung-gedenkstaette.jpg | Führung durch die Ausstellung der Gedenkstätte
+  19-kleingruppe.jpg | Gespräch in der Kleingruppe
 - **Fotos intern:** [folgt]
 - **Zielgruppe:** junge christliche und muslimische Erwachsene (18–35)
 - **Details:** [folgt]
