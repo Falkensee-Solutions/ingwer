@@ -21,7 +21,7 @@
 - **Datum:** 16.10.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** Forum Dialog e.V., Hedwigskathedrale, Berliner Dom
-- **Programm:** Wissensinput und Austausch bei Forum Dialog e.V. · Führung in der St.-Hedwigs-Kathedrale · Führung im Berliner Dom · „Frag die Pfarrerin“ mit Pfarrerin Dorothea Gauland
+- **Programm:** Grundlagen katholischer und evangelischer Glaube · Führung in der St.-Hedwigs-Kathedrale · Führung im Berliner Dom · „Frag eine Pfarrerin“ mit Pfarrerin Dorothea Gauland
 - **Flyer:** web/public/flyer/2025-10-16-christlicher-glaube.jpg
 - **Material:** [folgt]
 - **Fotos:** web/public/archiv/2025-10-16-christlicher-glaube/
@@ -46,7 +46,7 @@
 - **Datum:** 18.10.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** [folgt]
-- **Programm:** [folgt]
+- **Programm:** Rundgang durch die Gemeinderäume · Diskussion über den eigenen Glauben · Was bedeutet interreligiöser Dialog? · Interreligiöses Kochen · Grundlagen des Islam · Offene Fragerunde
 - **Flyer:** web/public/flyer/2025-10-18-evangelisch.jpg
 - **Material:** [folgt]
 - **Fotos:** [folgt]
@@ -61,7 +61,7 @@
 - **Datum:** 26.10.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** [folgt]
-- **Programm:** [folgt]
+- **Programm:** Wer bin ich? · Grundlagen der Identität und des Diskurses · Was ist Diskriminierung? · Gruppenarbeit · Reflexion und islamische Perspektive
 - **Flyer:** web/public/flyer/2025-10-26-sensibilisierung.jpg
 - **Material:** [folgt]
 - **Fotos:** web/public/archiv/2025-10-26-sensibilisierung/
@@ -82,10 +82,12 @@
 - **Datum:** 01.11.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** [folgt]
-- **Programm:** [folgt]
+- **Programm:** Rundgang durch die Gemeinderäume · Verfassen eines eigenen Glaubensbekenntnisses · Diskussion über den eigenen Glauben · Was bedeutet interreligiöser Dialog? · Interreligiöses Kochen · Grundlagen des Islam · Offene Fragerunde
 - **Flyer:** web/public/flyer/2025-11-01-katholisch.jpg
 - **Material:** [folgt]
-- **Fotos:** [folgt]
+- **Fotos:** web/public/archiv/2025-11-01-katholisch/
+  01-gemeinsames-kochen.jpg | Gemeinsames Kochen in der Pause
+  02-boerek.jpg | Selbstgemachte Börek
 - **Zielgruppe:** katholische Teilnehmende
 - **Details:** [folgt]
 - **Hinweis:** [folgt]
@@ -97,7 +99,7 @@
 - **Datum:** 02.11.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** [folgt]
-- **Programm:** [folgt]
+- **Programm:** Was ist Dialog? · Grundlagen des Dialogs · Dialogverständnis aus Koran und Sunna · Interreligiöser Dialog und Respekt · Gruppenarbeit & Austausch
 - **Flyer:** web/public/flyer/2025-11-02-dialog-muslimisch.jpg
 - **Material:** [folgt]
 - **Fotos:** [folgt]
@@ -111,8 +113,8 @@
 - **Titel:** Reflexion, Sensibilisierung für Diskriminierung und Moscheebesuch
 - **Datum:** 09.11.2025
 - **Uhrzeit:** 10:00–16:00
-- **Ort:** Wilmersdorfer Moschee
-- **Programm:** Gemeinsames Frühstück · Einführung in die Geschichte der Wilmersdorfer Moschee · „Frag den Imam“ mit Imam Kadir Sanci · Gruppenarbeit zur Sensibilisierung für Diskriminierung · Gemeinsames Kochen
+- **Ort:** St. Markus Kirche, Spandau · Wilmersdorfer Moschee
+- **Programm:** Interaktive Sensibilisierung · Interreligiöses Brunchen · Führung durch die Wilmersdorfer Moschee mit Einführung in ihre Geschichte · „Frag einen Imam“ mit Imam Kadir Sanci · Reflexion
 - **Flyer:** web/public/flyer/2025-11-09-moscheebesuch.jpg
 - **Material:** [folgt]
 - **Fotos:** web/public/archiv/2025-11-09-moscheebesuch/
@@ -120,8 +122,6 @@
   02-moschee-frag-den-imam.jpg | „Frag den Imam“ mit Imam Kadir Sanci in der Wilmersdorfer Moschee
   03-gruppenfoto-moschee.jpg | Gruppenfoto in der Wilmersdorfer Moschee
   04-gruppenarbeit.jpg | Gruppenarbeit zur Sensibilisierung für Diskriminierung
-  05-gemeinsames-kochen.jpg | Gemeinsames Kochen in der Pause
-  06-boerek.jpg | Selbstgemachte Börek
 - **Zielgruppe:** christliche Teilnehmende
 - **Details:** [folgt]
 - **Hinweis:** Anschlussveranstaltung zum Workshop vom 01.11.2025
