@@ -144,13 +144,13 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
                 : "mx-auto max-w-xl md:mx-0"
             )}
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={image.src}
               alt={image.alt}
               width={logo || centered ? 1568 : 680}
               height={logo || centered ? 493 : 700}
-              priority
-              unoptimized
+              fetchPriority="high"
               className="h-auto w-full object-contain"
             />
           </div>

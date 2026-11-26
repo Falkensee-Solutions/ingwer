@@ -130,7 +130,7 @@ export default function Home() {
           alt: "Interreligiöse Werkstatt – Lernen durch Begegnung",
         }}
         image={{
-          src: "/brand/illustration-begegnung-breit.webp",
+          src: "/brand/illustration-begegnung-breit.svg",
           alt: "Illustration: Menschen begegnen sich auf Brückenbögen",
         }}
         lead={
