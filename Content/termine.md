@@ -13,6 +13,126 @@
 
 ---
 
+## Reihe: Pilotprojekt 2025 – Die erste Interreligiöse Werkstatt
+
+### Termin
+- **Art:** Workshop
+- **Titel:** Grundlagen des christlichen Glaubens
+- **Datum:** 16.10.2025
+- **Uhrzeit:** 10:00–16:00
+- **Ort:** Forum Dialog e.V., Hedwigskathedrale, Berliner Dom
+- **Programm:** [folgt]
+- **Flyer:** web/public/flyer/2025-10-16-christlicher-glaube.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
+- **Zielgruppe:** muslimische Teilnehmende
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+### Termin
+- **Art:** Workshop
+- **Titel:** Grundlagen des Dialogs aus evangelischer Perspektive & Grundlagen des Islam
+- **Datum:** 18.10.2025
+- **Uhrzeit:** 10:00–16:00
+- **Ort:** [folgt]
+- **Programm:** [folgt]
+- **Flyer:** web/public/flyer/2025-10-18-evangelisch.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
+- **Zielgruppe:** evangelische Teilnehmende
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+### Termin
+- **Art:** Workshop
+- **Titel:** Sensibilisierung für Diskriminierung
+- **Datum:** 26.10.2025
+- **Uhrzeit:** 10:00–16:00
+- **Ort:** [folgt]
+- **Programm:** [folgt]
+- **Flyer:** web/public/flyer/2025-10-26-sensibilisierung.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
+- **Zielgruppe:** muslimische Teilnehmende
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+### Termin
+- **Art:** Workshop
+- **Titel:** Grundlagen des Dialogs aus katholischer Perspektive & Grundlagen des Islam
+- **Datum:** 01.11.2025
+- **Uhrzeit:** 10:00–16:00
+- **Ort:** [folgt]
+- **Programm:** [folgt]
+- **Flyer:** web/public/flyer/2025-11-01-katholisch.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
+- **Zielgruppe:** katholische Teilnehmende
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+### Termin
+- **Art:** Workshop
+- **Titel:** Dialog aus einer muslimischen Perspektive
+- **Datum:** 02.11.2025
+- **Uhrzeit:** 10:00–16:00
+- **Ort:** [folgt]
+- **Programm:** [folgt]
+- **Flyer:** web/public/flyer/2025-11-02-dialog-muslimisch.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
+- **Zielgruppe:** muslimische Teilnehmende
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+### Termin
+- **Art:** Workshop
+- **Titel:** Reflexion, Sensibilisierung für Diskriminierung und Moscheebesuch
+- **Datum:** 09.11.2025
+- **Uhrzeit:** 10:00–16:00
+- **Ort:** Wilmersdorfer Moschee
+- **Programm:** [folgt]
+- **Flyer:** web/public/flyer/2025-11-09-moscheebesuch.jpg
+- **Material:** [folgt]
+- **Fotos:** [folgt]
+- **Zielgruppe:** christliche Teilnehmende
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+### Termin
+- **Art:** Werkstatt
+- **Titel:** Interreligiöse Werkstatt: Besinnung, Frieden und Miteinander
+- **Datum:** 13.11.2025–17.11.2025
+- **Uhrzeit:** [folgt]
+- **Ort:** Jugendherberge Ravensbrück, Fürstenberg/Havel
+- **Programm:** Wanderung & Naturerkundung · Interreligiöse Fürbitte · Führung durch die Mahn- und Gedenkstätte Ravensbrück · Podiumsdiskussion zum Thema „Frieden“ · Besuch der Stadtkirche · Werkstücke in Musik, Film und Kunst · Grillen & Lagerfeuer
+- **Material:** web/public/material/2025-11-13-werkstatt-ravensbrueck/
+  Broschüre | broschuere-werkstatt-2025.pdf
+  Programmablauf | programmablauf-werkstatt-2025.pdf
+- **Fotos:** web/public/archiv/2025-11-13-werkstatt-ravensbrueck/
+  01-gruppenfoto.jpg | Gruppenfoto der Werkstatt 2025
+  02-podiumsdiskussion.jpg | Podiumsdiskussion zum Thema „Frieden“
+  03-podiumsdiskussion-runde.jpg | Gesprächsrunde mit den Referierenden
+  04-gedenkstaette-ravensbrueck.jpg | Rundgang durch die Mahn- und Gedenkstätte Ravensbrück
+  05-plenum.jpg | Austausch im Plenum
+  06-austausch-kleingruppen.jpg | Austausch in Kleingruppen
+  07-gespraech-kleingruppe.jpg | Gespräch in der Kleingruppe
+  08-gespraechsrunde.jpg | Gesprächsrunde
+  09-stadtkirche.jpg | Besuch der Stadtkirche
+- **Fotos intern:** [folgt]
+- **Zielgruppe:** junge christliche und muslimische Erwachsene (18–35)
+- **Details:** [folgt]
+- **Hinweis:** [folgt]
+- **Anmeldung:** [folgt]
+
+---
+
 ## Reihe: Glaube in der Gesellschaft
 - **In Zusammenarbeit mit:** Prof. Dr. Dr. Felix Körner SJ, Humboldt-Universität zu Berlin
 

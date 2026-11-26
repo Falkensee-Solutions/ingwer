@@ -7,6 +7,11 @@ type ArchivMaterial = {
   href: string;
 };
 
+export type ArchivFoto = {
+  href: string;
+  beschreibung?: string;
+};
+
 export type ArchivEintrag = {
   jahr: string;
   art?: string;
@@ -20,7 +25,7 @@ export type ArchivEintrag = {
   flyer?: string;
   materialien: ArchivMaterial[];
   fotosIntern?: string;
-  fotos: string[];
+  fotos: ArchivFoto[];
 };
 
 const BILDER_ENDUNGEN = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
@@ -31,6 +36,18 @@ function getBildPfade(directory: string, publicDir: string): string[] {
     .filter((entry) => entry.isFile() && BILDER_ENDUNGEN.has(entry.name.slice(entry.name.lastIndexOf(".")).toLowerCase()))
     .map((entry) => `/${relative(publicDir, join(directory, entry.name)).split(sep).join("/")}`)
     .sort((a, b) => a.localeCompare(b, "de"));
+}
+
+function bildHref(filePath: string, publicDir: string): string | undefined {
+  const extension = filePath.slice(filePath.lastIndexOf(".")).toLowerCase();
+  if (!BILDER_ENDUNGEN.has(extension) || !existsSync(filePath) || !statSync(filePath).isFile()) {
+    return undefined;
+  }
+  const relativePath = relative(publicDir, filePath);
+  if (relativePath.startsWith(`..${sep}`) || relativePath === ".." || isAbsolute(relativePath)) {
+    return undefined;
+  }
+  return `/${relativePath.split(sep).join("/")}`;
 }
 
 function fotosOrdner(fotos?: string): string | undefined {
@@ -78,11 +95,22 @@ function getMaterialien(termin: TerminEintrag): ArchivMaterial[] {
   });
 }
 
-function getFotos(termin: TerminEintrag): string[] {
+function getFotos(termin: TerminEintrag): ArchivFoto[] {
   const directory = fotosOrdner(termin.fotos);
   if (!directory) return [];
   const publicDir = resolve(process.cwd(), "public");
-  return getBildPfade(directory, publicDir);
+  if (termin.fotoDateien.length > 0) {
+    return termin.fotoDateien.flatMap(({ dateiname, beschreibung }) => {
+      const filePath = resolve(directory, dateiname);
+      const relativePath = relative(directory, filePath);
+      if (relativePath.startsWith(`..${sep}`) || relativePath === ".." || isAbsolute(relativePath)) {
+        return [];
+      }
+      const href = bildHref(filePath, publicDir);
+      return href ? [{ href, beschreibung }] : [];
+    });
+  }
+  return getBildPfade(directory, publicDir).map((href) => ({ href }));
 }
 
 export function getArchivAuswahlFotos(): string[] {

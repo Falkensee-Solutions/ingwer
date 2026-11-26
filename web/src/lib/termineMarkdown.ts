@@ -14,6 +14,7 @@ export type TerminEintrag = {
   material?: string;
   materialDateien: { name: string; dateiname: string }[];
   fotos?: string;
+  fotoDateien: { dateiname: string; beschreibung: string }[];
   fotosIntern?: string;
   zielgruppe?: string;
   details?: string;
@@ -114,6 +115,7 @@ function setTerminField(termin: TerminEintrag, key: string, value: string) {
       break;
     case "Fotos":
       termin.fotos = cleanValue;
+      termin.fotoDateien = [];
       break;
     case "Fotos intern":
       termin.fotosIntern = cleanValue;
@@ -142,12 +144,24 @@ function materialDateiAusZeile(value: string): { name: string; dateiname: string
   return cleanName && cleanDateiname ? { name: cleanName, dateiname: cleanDateiname } : undefined;
 }
 
+function fotoAusZeile(value: string): { dateiname: string; beschreibung: string } | undefined {
+  const foto = value.match(/^\s*(?:[-*]\s*)?([^|]+?)\s*\|\s*(.+?)\s*$/);
+  if (!foto) return undefined;
+  const [, dateiname, beschreibung] = foto;
+  const cleanDateiname = vorhandenerWert(dateiname);
+  const cleanBeschreibung = vorhandenerWert(beschreibung);
+  return cleanDateiname && cleanBeschreibung
+    ? { dateiname: cleanDateiname, beschreibung: cleanBeschreibung }
+    : undefined;
+}
+
 export function getTerminReihen(): TerminReihe[] {
   const markdown = readFileSync(join(process.cwd(), "../Content/termine.md"), "utf8");
   const reihen: TerminReihe[] = [];
   let aktuelleReihe: TerminReihe | undefined;
   let aktuellerTermin: TerminEintrag | undefined;
   let materialZeilenAktiv = false;
+  let fotoZeilenAktiv = false;
 
   for (const line of markdown.split(/\r?\n/)) {
     if (/^##\s+VORLAGE\b/i.test(line)) break;
@@ -158,15 +172,17 @@ export function getTerminReihen(): TerminReihe[] {
       reihen.push(aktuelleReihe);
       aktuellerTermin = undefined;
       materialZeilenAktiv = false;
+      fotoZeilenAktiv = false;
       continue;
     }
 
     if (/^###\s+Termin\s*$/.test(line)) {
       if (aktuelleReihe) {
-        aktuellerTermin = { programm: [], materialDateien: [], anmeldung: false };
+        aktuellerTermin = { programm: [], materialDateien: [], fotoDateien: [], anmeldung: false };
         aktuelleReihe.termine.push(aktuellerTermin);
       }
       materialZeilenAktiv = false;
+      fotoZeilenAktiv = false;
       continue;
     }
 
@@ -176,11 +192,16 @@ export function getTerminReihen(): TerminReihe[] {
         const materialDatei = materialDateiAusZeile(line);
         if (materialDatei) aktuellerTermin.materialDateien.push(materialDatei);
       }
+      if (aktuellerTermin && fotoZeilenAktiv) {
+        const foto = fotoAusZeile(line);
+        if (foto) aktuellerTermin.fotoDateien.push(foto);
+      }
       continue;
     }
 
     if (aktuellerTermin) {
       materialZeilenAktiv = field[1] === "Material";
+      fotoZeilenAktiv = field[1] === "Fotos";
       setTerminField(aktuellerTermin, field[1], field[2]);
       if (field[1] === "Material") {
         const materialDatei = materialDateiAusZeile(field[2]);
