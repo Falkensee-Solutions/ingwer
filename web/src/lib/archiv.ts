@@ -18,6 +18,7 @@ export type ArchivEintrag = {
   titel?: string;
   ort?: string;
   zusammenarbeit?: string;
+  hinweise: string[];
   programm: string[];
   datum: string;
   startDatum: string;
@@ -128,6 +129,9 @@ export function getArchivEintraege(): ArchivEintrag[] {
         titel: termin.titel,
         ort: termin.ort,
         zusammenarbeit: reihe.zusammenarbeit,
+        hinweise: [reihe.hinweis, termin.hinweis].filter(
+          (hinweis): hinweis is string => Boolean(hinweis),
+        ),
         programm: termin.programm,
         datum: termin.datum,
         startDatum: termin.startDatum,

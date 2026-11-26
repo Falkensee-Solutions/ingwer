@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 type Props = {
   eyebrow?: string;
   titel: string;
+  afterTitle?: ReactNode;
   claim?: string;
   lead?: ReactNode;
   ctas?: Array<{ href: string; label: string; variant?: "primary" | "secondary" | "ghost" | "subtle" }>;
@@ -17,7 +18,7 @@ type Props = {
   centered?: boolean;
 };
 
-export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image, centered = false }: Props) {
+export function Hero({ eyebrow, titel, afterTitle, claim, lead, ctas, textLink, logo, image, centered = false }: Props) {
   return (
     <section
       aria-labelledby="hero-titel"
@@ -95,6 +96,7 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image,
           >
             {titel}
           </h1>
+          {afterTitle}
           {claim ? (
             <p className="script-claim mt-5 text-2xl text-[color:var(--color-primary)] md:text-[1.8rem]">
               {claim}

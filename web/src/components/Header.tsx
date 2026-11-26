@@ -11,6 +11,10 @@ function isHrefActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+function isChildActive(pathname: string, parentHref: string, childHref: string) {
+  return childHref === parentHref ? pathname === childHref : isHrefActive(pathname, childHref);
+}
+
 function isNavItemActive(pathname: string, item: NavItem) {
   return (
     isHrefActive(pathname, item.href) ||
@@ -59,7 +63,10 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
   useEffect(() => {
     if (!open) return;
     function handle(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && ref.current?.contains(e.target as Node)) {
+        setOpen(false);
+        ref.current.querySelector("button")?.focus();
+      }
     }
     document.addEventListener("keydown", handle);
     return () => document.removeEventListener("keydown", handle);
@@ -91,14 +98,29 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
   }
 
   return (
-    <li ref={ref} className="relative">
+    <li
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <button
         type="button"
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(true)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            setOpen(true);
+            requestAnimationFrame(() => {
+              const items = ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]');
+              items?.[event.key === "ArrowDown" ? 0 : items.length - 1]?.focus();
+            });
+          }
+        }}
         className={cn(
-          "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[0.88rem] font-medium no-underline transition-colors xl:px-3.5 xl:text-[0.92rem]",
+          "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[0.88rem] font-medium no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-accent)] xl:px-3.5 xl:text-[0.92rem]",
           active || open
             ? "text-[color:var(--color-primary)]"
             : "text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]"
@@ -110,16 +132,29 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
       {open && (
         <ul
           role="menu"
-          className="absolute left-0 top-full z-50 mt-1 min-w-[14rem] rounded-xl border border-[color:var(--color-line)] bg-[color:var(--color-bg)] py-1.5 shadow-lg"
+          className="absolute left-0 top-full z-50 mt-1 min-w-[14rem] rounded-xl border border-[color:var(--color-line)] bg-[#fffaf3] py-1.5 font-sans shadow-[var(--shadow-card)]"
         >
           {item.children.map((child) => {
-            const childActive = isHrefActive(pathname, child.href);
+            const childActive = isChildActive(pathname, item.href, child.href);
             return (
               <li key={child.href} role="none">
                 <Link
                   href={child.href}
                   role="menuitem"
+                  aria-current={childActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
+                  onKeyDown={(event) => {
+                    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                    event.preventDefault();
+                    const menuItems = Array.from(
+                      ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+                    );
+                    const currentIndex = menuItems.indexOf(event.currentTarget);
+                    const nextIndex =
+                      (currentIndex + (event.key === "ArrowDown" ? 1 : -1) + menuItems.length) %
+                      menuItems.length;
+                    menuItems[nextIndex]?.focus();
+                  }}
                   className={cn(
                     "block border-b border-[color:var(--color-line)]/60 px-4 py-2.5 text-[0.9rem] no-underline last:border-0",
                     childActive
@@ -138,14 +173,25 @@ function DropdownItem({ item, pathname }: { item: NavItem; pathname: string }) {
   );
 }
 
-export function Header() {
+export function Header({ archivJahre }: { archivJahre: string[] }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [showHeaderLogo, setShowHeaderLogo] = useState(pathname !== "/");
   const isHomePage = pathname === "/";
 
-  const allNavItems = [...MAIN_NAV, ...SECONDARY_NAV];
+  const navItems = MAIN_NAV.map((item) =>
+    item.href === "/archiv"
+      ? {
+          ...item,
+          children: [
+            { href: "/archiv", label: "Übersicht" },
+            ...archivJahre.map((jahr) => ({ href: `/archiv/${jahr}`, label: jahr })),
+          ],
+        }
+      : item
+  );
+  const allNavItems = [...navItems, ...SECONDARY_NAV];
 
   useEffect(() => {
     if (!isHomePage) {
@@ -211,7 +257,7 @@ export function Header() {
         <nav aria-label="Hauptnavigation" className="hidden lg:flex lg:items-center lg:gap-0">
           {/* Primary nav items */}
           <ul className="flex items-center gap-0">
-            {MAIN_NAV.map((item) => (
+            {navItems.map((item) => (
               <DropdownItem key={item.href} item={item} pathname={pathname} />
             ))}
           </ul>
@@ -291,6 +337,8 @@ export function Header() {
                     <li key={item.href}>
                       <button
                         type="button"
+                        aria-expanded={expanded}
+                        aria-haspopup="true"
                         onClick={() =>
                           setMobileExpanded(expanded ? null : item.href)
                         }
@@ -312,7 +360,7 @@ export function Header() {
                       {expanded && (
                         <ul className="ml-4 flex flex-col gap-0.5 pb-1">
                           {item.children.map((child) => {
-                            const childActive = isHrefActive(pathname, child.href);
+                            const childActive = isChildActive(pathname, item.href, child.href);
                             return (
                               <li key={child.href}>
                                 <Link
