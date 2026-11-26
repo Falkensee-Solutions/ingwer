@@ -21,10 +21,20 @@
 - **Datum:** 16.10.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** Forum Dialog e.V., Hedwigskathedrale, Berliner Dom
-- **Programm:** [folgt]
+- **Programm:** Wissensinput und Austausch bei Forum Dialog e.V. · Führung in der St.-Hedwigs-Kathedrale · Führung im Berliner Dom · „Frag die Pfarrerin“ mit Pfarrerin Dorothea Gauland
 - **Flyer:** web/public/flyer/2025-10-16-christlicher-glaube.jpg
 - **Material:** [folgt]
-- **Fotos:** [folgt]
+- **Fotos:** web/public/archiv/2025-10-16-christlicher-glaube/
+  01-input-gottesbild.jpg | Wissensinput: Das christliche Gottesbild
+  02-bilder-zuordnen-tisch.jpg | Bilder und Begriffe zuordnen
+  03-bilder-zuordnen.jpg | Gemeinsames Zuordnen von Bildern und Begriffen
+  04-austausch-zuordnen.jpg | Austausch in der Gruppe
+  05-hedwigskathedrale-fuehrung.jpg | Führung in der St.-Hedwigs-Kathedrale
+  06-hedwigskathedrale-unterkirche.jpg | In der Unterkirche der St.-Hedwigs-Kathedrale
+  07-berliner-dom-fuehrung.jpg | Führung im Berliner Dom
+  08-berliner-dom-kuppel.jpg | Blick in die Kuppel des Berliner Doms
+  09-berliner-dom-kapelle.jpg | Rundgang im Berliner Dom
+  10-berliner-dom-gespraech.jpg | „Frag die Pfarrerin“ mit Pfarrerin Dorothea Gauland
 - **Zielgruppe:** muslimische Teilnehmende
 - **Details:** [folgt]
 - **Hinweis:** [folgt]
@@ -54,7 +64,13 @@
 - **Programm:** [folgt]
 - **Flyer:** web/public/flyer/2025-10-26-sensibilisierung.jpg
 - **Material:** [folgt]
-- **Fotos:** [folgt]
+- **Fotos:** web/public/archiv/2025-10-26-sensibilisierung/
+  01-input-identitaet.jpg | Input: Was gehört alles zu Identität?
+  02-gruppenarbeit.jpg | Gruppenarbeit mit Bildkarten
+  03-bildkarten.jpg | Arbeit mit Bildkarten in Gruppe 2
+  04-fallbeispiel.jpg | Gruppe 1 bearbeitet ein Fallbeispiel
+  05-notizen.jpg | Notizen während der Gruppenarbeit
+  06-gemeinsames-essen.jpg | Gemeinsames Essen zum Abschluss
 - **Zielgruppe:** muslimische Teilnehmende
 - **Details:** [folgt]
 - **Hinweis:** [folgt]
@@ -96,13 +112,19 @@
 - **Datum:** 09.11.2025
 - **Uhrzeit:** 10:00–16:00
 - **Ort:** Wilmersdorfer Moschee
-- **Programm:** [folgt]
+- **Programm:** Gemeinsames Frühstück · Einführung in die Geschichte der Wilmersdorfer Moschee · „Frag den Imam“ mit Imam Kadir Sanci · Gruppenarbeit zur Sensibilisierung für Diskriminierung · Gemeinsames Kochen
 - **Flyer:** web/public/flyer/2025-11-09-moscheebesuch.jpg
 - **Material:** [folgt]
-- **Fotos:** [folgt]
+- **Fotos:** web/public/archiv/2025-11-09-moscheebesuch/
+  01-fruehstueck.jpg | Gemeinsames Frühstück vor dem Moscheebesuch
+  02-moschee-frag-den-imam.jpg | „Frag den Imam“ mit Imam Kadir Sanci in der Wilmersdorfer Moschee
+  03-gruppenfoto-moschee.jpg | Gruppenfoto in der Wilmersdorfer Moschee
+  04-gruppenarbeit.jpg | Gruppenarbeit zur Sensibilisierung für Diskriminierung
+  05-gemeinsames-kochen.jpg | Gemeinsames Kochen in der Pause
+  06-boerek.jpg | Selbstgemachte Börek
 - **Zielgruppe:** christliche Teilnehmende
 - **Details:** [folgt]
-- **Hinweis:** [folgt]
+- **Hinweis:** Anschlussveranstaltung zum Workshop vom 01.11.2025
 - **Anmeldung:** [folgt]
 
 ### Termin
@@ -191,7 +213,7 @@
 ---
 
 ## Reihe: Lazarus
-- **In Zusammenarbeit mit:** Lazarus
+- **In Zusammenarbeit mit:** Lazarus Berufsfachschule
 - **Beschreibung:** [folgt]
 
 ### Termin
@@ -201,7 +223,7 @@
 - **Uhrzeit:** mehrtägig
 - **Ort:** [folgt]
 - **Programm:** [folgt]
-- **Zielgruppe:** [folgt]
+- **Zielgruppe: Erzieher:innen
 - **Details:** [folgt]
 - **Hinweis:** Der genaue Termin wird noch bekannt gegeben.
 - **Anmeldung:** nein
