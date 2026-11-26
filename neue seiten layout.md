@@ -49,7 +49,7 @@
 - **Claim:** Lernen durch Begegnung
 - **Beschreibung:** Mehrtägige Begegnungs- und Bildungsformate von Forum Dialog e.V. in Kooperation mit EKBO, Erzbistum Berlin und House of One.
 - **E-Mail:** werkstatt@forumdialog.org
-- **Instagram:** `werkstatt_forumdialog`
+- **Instagram:** `interreligioese_werkstatt`
 
 ## Navigation
 
@@ -116,7 +116,7 @@ Einzelne aktuelle Veranstaltungen können technisch weiterhin eigene Detailseite
 - Ansprechpartner:
 - Tel.:
 - Mail: werkstatt@forumdialog.org
-- Instagram: werkstatt_forumdialog
+- Instagram: interreligioese_werkstatt
 
 ## Mehr
 
@@ -758,7 +758,7 @@ Die erste Frage unterscheidet zwischen den verschiedenen Anliegen:
 - Forum Dialog e.V.
 - Ansprechpartner
 - E-Mail: werkstatt@forumdialog.org
-- Instagram: werkstatt_forumdialog
+- Instagram: interreligioese_werkstatt
 
 ## Datenschutz-Hinweis
 

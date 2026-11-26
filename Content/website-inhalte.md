@@ -354,7 +354,7 @@ Gefördert durch die Senatsverwaltung für Kultur und Gesellschaftlichen Zusamme
 
 **Kontakt**
 - E-Mail: werkstatt@forumdialog.org
-- Instagram: werkstatt_forumdialog (mit Instagram-Icon, Link: https://www.instagram.com/werkstatt_forumdialog/)
+- Instagram: interreligioese_werkstatt (mit Instagram-Icon, Link: https://www.instagram.com/interreligioese_werkstatt/)
 - Standort: Anton-Wilhelm-Amo-Str. 34, 10117 Berlin
 
 **Links** (Überschrift „Mehr“) – nur diese drei, der Rest steht schon im Menü:
