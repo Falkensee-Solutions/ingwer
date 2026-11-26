@@ -43,7 +43,7 @@ export function SectionHeader({
         {titel}
       </Heading>
       {lead ? (
-        <p className="mt-5 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">{lead}</p>
+        <p className="section-lead mt-5 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">{lead}</p>
       ) : null}
     </div>
   );

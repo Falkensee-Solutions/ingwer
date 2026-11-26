@@ -13,46 +13,49 @@ type Props = {
   ctas?: Array<{ href: string; label: string; variant?: "primary" | "secondary" | "ghost" | "subtle" }>;
   textLink?: { href: string; label: string };
   image?: { src: string; alt: string };
+  centered?: boolean;
 };
 
-export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image }: Props) {
+export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image, centered = false }: Props) {
   return (
     <section
       aria-labelledby="hero-titel"
       className="relative overflow-hidden border-b border-[color:var(--color-line)]/70 bg-[color:var(--color-bg)]"
     >
-      {/* Bunte Brand-Blobs – analog Flyer/Ablaufplan (Lavendel, Sage, Sonne, Koralle, Orange). */}
-      <div
-        aria-hidden="true"
-        className="brand-blob -right-32 -top-40 hidden h-[26rem] w-[26rem] bg-[color:var(--color-lavender-soft)] md:block"
-      />
-      <div
-        aria-hidden="true"
-        className="brand-blob -left-40 bottom-[-12rem] hidden h-[24rem] w-[24rem] bg-[color:var(--color-sage-soft)] md:block"
-      />
-      <div
-        aria-hidden="true"
-        className="brand-blob right-[10%] top-[35%] hidden h-32 w-32 bg-[color:var(--color-sunny-soft)] md:block"
-      />
-      <div
-        aria-hidden="true"
-        className="brand-blob left-[55%] top-[8%] hidden h-20 w-20 bg-[color:var(--color-accent-soft)] md:block"
-      />
-
-      {/* Hand-drawn Squiggle als kleiner Akzent rechts oben */}
-      <span
-        aria-hidden="true"
-        className="brand-squiggle absolute right-[15%] top-[18%] hidden md:block"
-      />
+      {!centered ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="brand-blob -right-32 -top-40 hidden h-[26rem] w-[26rem] bg-[color:var(--color-lavender-soft)] md:block"
+          />
+          <div
+            aria-hidden="true"
+            className="brand-blob -left-40 bottom-[-12rem] hidden h-[24rem] w-[24rem] bg-[color:var(--color-sage-soft)] md:block"
+          />
+          <div
+            aria-hidden="true"
+            className="brand-blob right-[10%] top-[35%] hidden h-32 w-32 bg-[color:var(--color-sunny-soft)] md:block"
+          />
+          <div
+            aria-hidden="true"
+            className="brand-blob left-[55%] top-[8%] hidden h-20 w-20 bg-[color:var(--color-accent-soft)] md:block"
+          />
+          <span
+            aria-hidden="true"
+            className="brand-squiggle absolute right-[15%] top-[18%] hidden md:block"
+          />
+        </>
+      ) : null}
 
       <Container
         padding="lg"
         className={cn(
           "relative py-20 md:py-28 lg:py-32",
-          image && "grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
+          centered && "flex flex-col items-center",
+          image && !centered && "grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
         )}
       >
-        <div className="max-w-3xl">
+        <div className={cn("w-full max-w-3xl", centered && "max-w-[42.5rem] text-center")}>
           {eyebrow ? (
             <p className="eyebrow mb-6 inline-flex items-center gap-2">
               <span
@@ -74,12 +77,17 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image }: Pro
             </p>
           ) : null}
           {lead ? (
-            <div className="mt-7 max-w-2xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)] md:text-xl">
+            <div className="hero-lead mt-7 max-w-2xl space-y-4 text-left text-lg leading-relaxed text-[color:var(--color-ink-soft)] md:text-xl">
               {lead}
             </div>
           ) : null}
           {ctas && ctas.length > 0 ? (
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div
+              className={cn(
+                "mt-10 flex flex-wrap gap-3",
+                centered && "flex-col items-center"
+              )}
+            >
               {ctas.map((cta, i) => (
                 <ButtonLink
                   key={cta.href}
@@ -102,12 +110,17 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image }: Pro
           ) : null}
         </div>
         {image ? (
-          <div className="relative mx-auto w-full max-w-xl md:mx-0">
+          <div
+            className={cn(
+              "relative w-full",
+              centered ? "mt-10 max-w-none md:mt-12" : "mx-auto max-w-xl md:mx-0"
+            )}
+          >
             <Image
               src={image.src}
               alt={image.alt}
-              width={680}
-              height={700}
+              width={centered ? 1568 : 680}
+              height={centered ? 493 : 700}
               priority
               unoptimized
               className="h-auto w-full rounded-[2rem] object-contain"

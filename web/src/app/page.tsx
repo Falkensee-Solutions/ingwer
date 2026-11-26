@@ -129,9 +129,10 @@ export default function Home() {
       <Hero
         titel="Interreligiöse Werkstatt"
         claim="Lernen durch Begegnung"
+        centered
         image={{
-          src: "/brand/illustration-begegnung.svg",
-          alt: "Illustration: Menschen begegnen sich",
+          src: "/brand/illustration-begegnung-breit.webp",
+          alt: "Illustration: Menschen begegnen sich auf Brückenbögen",
         }}
         lead={
           <>
@@ -226,37 +227,48 @@ export default function Home() {
       <TermineReihen reihen={reihen} />
 
       <section id="konzept" aria-labelledby="konzept-titel">
-        <Container padding="lg">
-          <h2
-            id="konzept-titel"
-            className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
-          >
-            Das Konzept
-          </h2>
-          <Image
-            src="/brand/symbole/symbol-taube.svg"
-            alt=""
-            width={40}
-            height={40}
-            aria-hidden="true"
-            className="mt-4 h-10 w-10"
-            unoptimized
-          />
-          <p className="script-claim mt-4 text-2xl text-[color:var(--color-primary)]">
-            Dialog entsteht in der persönlichen Begegnung
-          </p>
-          <div className="mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">
-            <p>
-              Durch Menschen, ihren Alltag und ihre gelebte Spiritualität lernen wir
-              Religionen kennen. Interreligiöser Dialog entwickelt sich dort, wo
-              Menschen einander in und mit ihrer religiösen Identität wahrnehmen.
+        <Container
+          padding="lg"
+          className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_16rem]"
+        >
+          <div className="order-last md:order-first">
+            <h2
+              id="konzept-titel"
+              className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+            >
+              Das Konzept
+            </h2>
+            <p className="section-lead mt-4 text-lg leading-relaxed text-[color:var(--color-ink)]">
+              Dialog entsteht in der persönlichen Begegnung
             </p>
-            <p>
-              Im Rahmen der Interreligiösen Werkstatt kommt es zu Begegnungen, die
-              einen authentischen Austausch ermöglichen. Die Einzigartigkeit der
-              eigenen Perspektive soll dabei erkundet und greifbar gemacht werden.
-              Dialog ist dann die Erfahrung, das Eigene im Anderen zu erkennen.
-            </p>
+            <div className="mt-7 max-w-3xl space-y-4 text-lg leading-relaxed text-[color:var(--color-ink-soft)]">
+              <p>
+                Durch Menschen, ihren Alltag und ihre gelebte Spiritualität lernen wir
+                Religionen kennen. Interreligiöser Dialog entwickelt sich dort, wo
+                Menschen einander in und mit ihrer religiösen Identität wahrnehmen.
+              </p>
+              <p>
+                Im Rahmen der Interreligiösen Werkstatt kommt es zu Begegnungen, die
+                einen authentischen Austausch ermöglichen. Die Einzigartigkeit der
+                eigenen Perspektive soll dabei erkundet und greifbar gemacht werden.
+                Dialog ist dann die Erfahrung, das Eigene im Anderen zu erkennen.
+              </p>
+            </div>
+          </div>
+          <div className="relative order-first mx-auto grid h-36 w-36 place-items-center md:order-last md:h-60 md:w-60">
+            <div
+              aria-hidden="true"
+              className="concept-dove-blob absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 md:h-52 md:w-52"
+            />
+            <Image
+              src="/brand/symbole/symbol-taube.svg"
+              alt=""
+              width={200}
+              height={200}
+              aria-hidden="true"
+              className="relative z-10 h-[110px] w-[110px] md:h-[200px] md:w-[200px]"
+              unoptimized
+            />
           </div>
         </Container>
       </section>
@@ -308,7 +320,7 @@ export default function Home() {
           >
             Das Format
           </h2>
-          <p className="mt-4 max-w-4xl text-lg font-semibold leading-relaxed text-[color:var(--color-primary)]">
+          <p className="format-intro-highlight mt-4">
             Die Interreligiöse Werkstatt führt Gruppen verschiedener Institutionen und
             Glaubensrichtungen zusammen. Sie bildet den Höhepunkt des Projektes im
             Anschluss an die vorbereitenden Workshops.

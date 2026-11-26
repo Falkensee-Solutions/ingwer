@@ -259,6 +259,45 @@
 .prose-iw strong { color: var(--color-ink); font-weight: 600; }
 .prose-iw em { font-style: italic; }
 
+@media (min-width: 640px) {
+  p:not(:where(
+    .eyebrow,
+    .script-claim,
+    .section-lead,
+    .format-intro-highlight,
+    .hero-lead *,
+    .text-center *,
+    .text-center,
+    .text-left *,
+    .text-left,
+    article *,
+    details *,
+    figure *,
+    li *,
+    .termin-card *
+  )) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+.format-intro-highlight {
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: #f7ece0;
+  color: #161614;
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.concept-dove-blob {
+  z-index: 0;
+  border-radius: 61% 39% 48% 52% / 43% 57% 43% 57%;
+  background: color-mix(in srgb, #ae94b9 35%, transparent);
+  pointer-events: none;
+}
+
 /* ───────── Brand Pills (analog Tag-Bars im Ablaufplan) ───────── */
 .brand-pill {
   display: inline-flex;
