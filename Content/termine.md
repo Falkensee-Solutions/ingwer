@@ -180,7 +180,10 @@
 - **Programm:** Grundlagen des Islams · Praxis im Islam · Moscheebesuch · Gemeinsames Essen
 - **Flyer:** web/public/flyer/2026-11-21-islam.jpg
 - **Material:** [folgt]
-- **Fotos:** [folgt]
+- **Fotos:** web/public/archiv/2026-11-21-islam/
+  01-stationsarbeit.jpg | So funktioniert die Stationsarbeit
+  02-laufzettel-weg-des-gebets.jpg | Laufzettel „Der Weg des Gebets“
+  03-koran-und-bibel.jpg | Koran und Bibel auf dem Tisch
 - **Zielgruppe:** Offen für alle Interessierten
 - **Details:** [folgt]
 - **Hinweis:** [folgt]
