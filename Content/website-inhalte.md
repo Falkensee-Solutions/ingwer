@@ -16,8 +16,8 @@
 | Archiv 2025 (Pilotprojekt) | `/archiv/2025` | Archiv-Seite |
 | Archiv 2026 | `/archiv/2026` | Archiv-Seite |
 | Archiv 2027 | `/archiv/2027` | Archiv-Seite |
-| Über uns | `/ueber-uns` | Menü + Footer |
-| Kontakt | `/kontakt` | Button im Menü + Footer + FAQ |
+| Über uns | `/ueber-uns` | Menü |
+| Kontakt | `/kontakt` | Button im Menü + FAQ |
 | Regelwerk | `/regelwerk` | Footer + FAQ |
 | Impressum | `/impressum` | Footer |
 | Datenschutzerklärung | `/datenschutz` | Footer |
