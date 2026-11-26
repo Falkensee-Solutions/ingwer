@@ -166,8 +166,6 @@
 ---
 
 ## Reihe: Glaube in der Gesellschaft
-- **In Zusammenarbeit mit:** Prof. Dr. Dr. Felix Körner SJ, Humboldt-Universität zu Berlin
-
 - **Hinweis zur Reihe:** Begleitend zur gleichnamigen Vorlesung „Glaube in der Gesellschaft“
 - **Beschreibung:** [folgt]
 
