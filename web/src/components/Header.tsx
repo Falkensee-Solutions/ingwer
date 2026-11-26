@@ -163,7 +163,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[color:var(--color-line)]/80 bg-[color:var(--color-bg)]/85 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-[72rem] items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-[68.75rem] items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link
           href="/"
@@ -181,7 +181,7 @@ export function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Hauptnavigation" className="hidden md:flex md:items-center md:gap-0">
+        <nav aria-label="Hauptnavigation" className="hidden lg:flex lg:items-center lg:gap-0">
           {/* Primary nav items */}
           <ul className="flex items-center gap-0">
             {MAIN_NAV.map((item) => (
@@ -202,7 +202,7 @@ export function Header() {
           {/* CTA */}
           <Link
             href="/kontakt"
-            className="ml-2 inline-flex items-center rounded-full bg-[color:var(--color-accent)] px-3 py-2 text-[0.86rem] font-bold text-white no-underline transition-opacity hover:bg-[color:var(--color-accent-hover)] xl:ml-3 xl:px-4 xl:text-[0.9rem]"
+            className="ml-2 inline-flex items-center rounded-full bg-[color:var(--color-primary)] px-4 py-2.5 text-[0.9rem] font-bold text-white no-underline transition-opacity hover:opacity-90 xl:ml-3 xl:px-5"
           >
             Kontakt
           </Link>
@@ -215,7 +215,7 @@ export function Header() {
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
           onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-4 py-2 text-sm font-semibold text-[color:var(--color-ink)] hover:bg-[color:var(--color-bg-deep)] md:hidden"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-[color:var(--color-primary)] bg-[color:var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[color:var(--color-ink)] hover:bg-[color:var(--color-primary-soft)] lg:hidden"
         >
           <svg
             aria-hidden="true"
@@ -249,11 +249,11 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-[color:var(--color-line)]/80 bg-[color:var(--color-surface)] md:hidden"
+          className="border-t border-[color:var(--color-line)] bg-[color:var(--color-bg)] lg:hidden"
         >
           <nav
             aria-label="Mobile Hauptnavigation"
-            className="mx-auto w-full max-w-[72rem] px-4 py-3 sm:px-6"
+            className="mx-auto w-full max-w-[68.75rem] px-4 py-3 sm:px-6"
           >
             <ul className="flex flex-col gap-0.5">
               {allNavItems.map((item) => {
@@ -328,7 +328,7 @@ export function Header() {
             <div className="mt-3 border-t border-[color:var(--color-line)]/60 pt-3">
               <Link
                 href="/kontakt"
-                className="block rounded-full bg-[color:var(--color-accent)] px-4 py-2.5 text-center text-base font-bold text-white no-underline hover:bg-[color:var(--color-accent-hover)]"
+                className="block rounded-full bg-[color:var(--color-primary)] px-4 py-3 text-center text-base font-bold text-white no-underline hover:opacity-90"
               >
                 Kontakt
               </Link>

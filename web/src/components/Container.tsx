@@ -32,7 +32,7 @@ export function Container({
     <Tag
       id={id}
       aria-labelledby={ariaLabelledby}
-      className={cn("mx-auto w-full max-w-[72rem] px-4 sm:px-6 lg:px-8", PADDING[padding], className)}
+      className={cn("mx-auto w-full max-w-[68.75rem] px-4 sm:px-6 lg:px-8", PADDING[padding], className)}
     >
       {children}
     </Tag>

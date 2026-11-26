@@ -16,14 +16,20 @@ const KERNINHALTE = [
   {
     titel: "Mehrtägigkeit",
     text: "Dialog braucht Zeit. Deshalb finden Werkstätten über mehrere Tage statt.",
+    symbol: "symbol-berge-1.svg",
+    blob: "lilac",
   },
   {
     titel: "Interreligiöse Zimmer",
     text: "In einem vertrauensvollen Rahmen tauschen sich die Teilnehmenden auch außerhalb des Seminarraums über Glaubenserfahrungen aus.",
+    symbol: "symbol-sofa.svg",
+    blob: "orange",
   },
   {
     titel: "Sichtbare religiöse und spirituelle Praxis",
     text: "Gebet, Stille, Besinnung, Rituale, Speiseregeln und religiöse Alltagspraktiken werden sichtbar praktiziert.",
+    symbol: "symbol-kerzen.svg",
+    blob: "turquoise",
   },
 ];
 
@@ -123,6 +129,10 @@ export default function Home() {
       <Hero
         titel="Interreligiöse Werkstatt"
         claim="Lernen durch Begegnung"
+        image={{
+          src: "/brand/illustration-begegnung.svg",
+          alt: "Illustration: Menschen begegnen sich",
+        }}
         lead={
           <>
             <p>
@@ -143,7 +153,7 @@ export default function Home() {
           {
             href: "#aktuelle-termine",
             label: "Termine & Teilnahme",
-            variant: "secondary",
+            variant: "primary",
           },
           {
             href: "/werkstatt-planen",
@@ -223,6 +233,15 @@ export default function Home() {
           >
             Das Konzept
           </h2>
+          <Image
+            src="/brand/symbole/symbol-taube.svg"
+            alt=""
+            width={40}
+            height={40}
+            aria-hidden="true"
+            className="mt-4 h-10 w-10"
+            unoptimized
+          />
           <p className="script-claim mt-4 text-2xl text-[color:var(--color-primary)]">
             Dialog entsteht in der persönlichen Begegnung
           </p>
@@ -254,11 +273,21 @@ export default function Home() {
             Die Kerninhalte
           </h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
-            {KERNINHALTE.map(({ titel, text }) => (
+            {KERNINHALTE.map(({ titel, text, symbol, blob }) => (
               <li
                 key={titel}
-                className="rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-6"
+                className="rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-6 shadow-[var(--shadow-card)]"
               >
+                <span className={`core-symbol-blob core-symbol-blob--${blob} mb-5`}>
+                  <Image
+                    src={`/brand/symbole/${symbol}`}
+                    alt=""
+                    width={44}
+                    height={44}
+                    aria-hidden="true"
+                    unoptimized
+                  />
+                </span>
                 <h3 className="text-lg font-bold text-[color:var(--color-ink)]">
                   {titel}
                 </h3>
@@ -312,28 +341,36 @@ export default function Home() {
         className="border-t border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)]"
       >
         <Container padding="lg">
-          <h2
-            id="faq-titel"
-            className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
-          >
-            FAQ
-          </h2>
-          <div className="mt-8 space-y-3">
+          <div className="flex items-center gap-3">
+            <h2
+              id="faq-titel"
+              className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
+            >
+              FAQ
+            </h2>
+            <Image
+              src="/brand/symbole/symbol-teeglas.svg"
+              alt=""
+              width={36}
+              height={36}
+              aria-hidden="true"
+              unoptimized
+            />
+          </div>
+          <div className="mt-8 border-t border-[color:var(--color-line)]">
             {FAQ.map(({ frage, antwort }) => (
               <details
                 key={frage}
-                className="group rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] transition-colors open:border-[color:var(--color-primary)]/30"
+                className="group border-b border-[color:var(--color-line)]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-[color:var(--color-ink)] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-[color:var(--color-ink)] [&::-webkit-details-marker]:hidden">
                   {frage}
                   <span
                     aria-hidden="true"
-                    className="text-[color:var(--color-ink-muted)] transition-transform group-open:rotate-180"
-                  >
-                    ▾
-                  </span>
+                    className="faq-toggle"
+                  />
                 </summary>
-                <div className="border-t border-[color:var(--color-line)]/70 px-5 py-5 leading-relaxed text-[color:var(--color-ink-soft)]">
+                <div className="pb-5 leading-relaxed text-[color:var(--color-ink-soft)]">
                   {typeof antwort === "string" ? <p>{antwort}</p> : antwort}
                 </div>
               </details>

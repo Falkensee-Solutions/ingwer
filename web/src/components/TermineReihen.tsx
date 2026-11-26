@@ -41,9 +41,11 @@ function anmeldungHref(titel: string): string {
 function TerminKarte({
   termin,
   heute,
+  farbvariante,
 }: {
   termin: TerminEintrag;
   heute: string;
+  farbvariante: number;
 }) {
   const vergangen = terminIstVergangen(termin, heute);
   const flyerPfad = termin.flyer?.startsWith("web/public/")
@@ -54,17 +56,11 @@ function TerminKarte({
 
   return (
     <article
-      className={`relative ml-3 rounded-2xl border p-5 shadow-[var(--shadow-card)] sm:ml-5 sm:p-6 ${
-        vergangen
-          ? "border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)] opacity-65"
-          : termin.art === "Werkstatt"
-            ? "border-[color:var(--color-accent)]/50 bg-[color:var(--color-accent-soft)]/45"
-            : "border-[color:var(--color-line)] bg-[color:var(--color-surface)]"
-      }`}
+      className={`termin-card termin-card--${farbvariante} relative ml-3 rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-5 pt-7 shadow-[var(--shadow-card)] sm:ml-5 sm:p-6 sm:pt-8`}
     >
       <span
         aria-hidden="true"
-        className={`absolute -left-[1.65rem] top-6 h-3 w-3 rounded-full border-2 border-[color:var(--color-bg)] sm:-left-[2.15rem] ${
+        className={`absolute -left-[1.65rem] top-8 h-3 w-3 rounded-full border-2 border-[color:var(--color-bg)] sm:-left-[2.15rem] ${
           termin.art === "Werkstatt"
             ? "bg-[color:var(--color-accent)]"
             : "bg-[color:var(--color-primary)]"
@@ -76,15 +72,15 @@ function TerminKarte({
             {termin.art}
           </span>
         ) : null}
-        <span className="text-sm font-semibold text-[color:var(--color-ink-soft)]">
-          {datumAnzeigen(termin)}
-        </span>
         {vergangen ? (
           <span className="rounded-full bg-[color:var(--color-surface-alt)] px-3 py-1 text-xs font-semibold text-[color:var(--color-ink-muted)]">
             Rückblick
           </span>
         ) : null}
       </div>
+      <p className="mt-2 text-2xl font-light leading-tight text-[color:var(--color-accent-hover)] sm:text-3xl">
+        {datumAnzeigen(termin)}
+      </p>
 
       {termin.titel ? (
         <h3 className="mt-3 text-xl font-bold text-[color:var(--color-ink)]">
@@ -235,6 +231,7 @@ export function TermineReihen({ reihen }: { reihen: TerminReihe[] }) {
                       key={`${termin.datum}-${termin.titel ?? terminIndex}`}
                       termin={termin}
                       heute={heute ?? "0000-00-00"}
+                      farbvariante={index % 4}
                     />
                   ))}
                 </div>

@@ -22,7 +22,7 @@ export function ArchivDiashow({ fotos }: { fotos: string[] }) {
   }
 
   return (
-    <section aria-label="Foto-Diashow" className="mx-auto max-w-[72rem] px-4 sm:px-6 lg:px-8">
+    <section aria-label="Foto-Diashow" className="mx-auto max-w-[68.75rem] px-4 sm:px-6 lg:px-8">
       <div
         className="relative touch-pan-y overflow-hidden rounded-[2rem] border border-[color:var(--color-line)] bg-[color:var(--color-surface-alt)]"
         onTouchStart={(event) => {

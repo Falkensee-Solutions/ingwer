@@ -6,9 +6,9 @@ type Size = "md" | "lg";
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    "bg-[color:var(--color-primary)] text-white hover:bg-[color:var(--color-primary-hover)] border border-[color:var(--color-primary)] shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_10px_22px_-14px_rgba(28,74,82,0.7)]",
+    "bg-[color:var(--color-primary)] text-white hover:opacity-90 border border-[color:var(--color-primary)] shadow-[var(--shadow-card)]",
   secondary:
-    "bg-[color:var(--color-accent)] text-white hover:bg-[color:var(--color-accent-hover)] border border-[color:var(--color-accent)] shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_10px_22px_-14px_rgba(198,106,43,0.55)]",
+    "bg-transparent text-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-soft)] border border-[color:var(--color-primary)]",
   ghost:
     "bg-transparent text-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-soft)] border border-[color:var(--color-primary)]",
   subtle:

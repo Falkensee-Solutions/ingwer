@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ButtonLink } from "./Button";
 import { Container } from "./Container";
+import { cn } from "@/lib/cn";
 
 type Props = {
   eyebrow?: string;
@@ -10,9 +12,10 @@ type Props = {
   lead?: ReactNode;
   ctas?: Array<{ href: string; label: string; variant?: "primary" | "secondary" | "ghost" | "subtle" }>;
   textLink?: { href: string; label: string };
+  image?: { src: string; alt: string };
 };
 
-export function Hero({ eyebrow, titel, claim, lead, ctas, textLink }: Props) {
+export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image }: Props) {
   return (
     <section
       aria-labelledby="hero-titel"
@@ -42,7 +45,13 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink }: Props) {
         className="brand-squiggle absolute right-[15%] top-[18%] hidden md:block"
       />
 
-      <Container padding="lg" className="relative py-20 md:py-28 lg:py-32">
+      <Container
+        padding="lg"
+        className={cn(
+          "relative py-20 md:py-28 lg:py-32",
+          image && "grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
+        )}
+      >
         <div className="max-w-3xl">
           {eyebrow ? (
             <p className="eyebrow mb-6 inline-flex items-center gap-2">
@@ -92,6 +101,19 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink }: Props) {
             </Link>
           ) : null}
         </div>
+        {image ? (
+          <div className="relative mx-auto w-full max-w-xl md:mx-0">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={680}
+              height={700}
+              priority
+              unoptimized
+              className="h-auto w-full rounded-[2rem] object-contain"
+            />
+          </div>
+        ) : null}
       </Container>
     </section>
   );
