@@ -108,9 +108,6 @@ const FAQ = [
       <>
         Die Anmeldung ist ganz unkompliziert: Nutze einfach unser Kontaktformular, um
         deinen Platz zu sichern.
-        <p className="mt-3">
-          <Link href="/kontakt?weg=teilnehmen">Zum Kontaktformular</Link>
-        </p>
       </>
     ),
   },
@@ -128,8 +125,10 @@ export default function Home() {
     <>
       <Hero
         titel="Interreligiöse Werkstatt"
-        claim="Lernen durch Begegnung"
-        centered
+        logo={{
+          src: "/brand/logo-farbig-quer-strich-bunt.svg",
+          alt: "Interreligiöse Werkstatt – Lernen durch Begegnung",
+        }}
         image={{
           src: "/brand/illustration-begegnung-breit.webp",
           alt: "Illustration: Menschen begegnen sich auf Brückenbögen",
@@ -284,7 +283,7 @@ export default function Home() {
           >
             Die Kerninhalte
           </h2>
-          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {KERNINHALTE.map(({ titel, text, symbol, blob }) => (
               <li
                 key={titel}
@@ -298,6 +297,7 @@ export default function Home() {
                     height={44}
                     aria-hidden="true"
                     unoptimized
+                    className="h-[70%] w-[70%] object-contain"
                   />
                 </span>
                 <h3 className="text-lg font-bold text-[color:var(--color-ink)]">
@@ -352,41 +352,53 @@ export default function Home() {
         aria-labelledby="faq-titel"
         className="border-t border-[color:var(--color-line)] bg-[color:var(--color-bg-deep)]"
       >
-        <Container padding="lg">
-          <div className="flex items-center gap-3">
-            <h2
-              id="faq-titel"
-              className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
-            >
-              FAQ
-            </h2>
-            <Image
-              src="/brand/symbole/symbol-teeglas.svg"
-              alt=""
-              width={36}
-              height={36}
-              aria-hidden="true"
-              unoptimized
-            />
-          </div>
-          <div className="mt-8 border-t border-[color:var(--color-line)]">
-            {FAQ.map(({ frage, antwort }) => (
-              <details
-                key={frage}
-                className="group border-b border-[color:var(--color-line)]"
+        <Container
+          padding="lg"
+          className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10"
+        >
+          <aside className="lg:sticky lg:top-32 lg:self-start">
+            <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-start lg:justify-start">
+              <h2
+                id="faq-titel"
+                className="display-title text-3xl text-[color:var(--color-ink)] sm:text-4xl"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-[color:var(--color-ink)] [&::-webkit-details-marker]:hidden">
-                  {frage}
-                  <span
-                    aria-hidden="true"
-                    className="faq-toggle"
-                  />
-                </summary>
-                <div className="pb-5 leading-relaxed text-[color:var(--color-ink-soft)]">
-                  {typeof antwort === "string" ? <p>{antwort}</p> : antwort}
-                </div>
-              </details>
-            ))}
+                FAQ
+              </h2>
+              <span className="faq-tea-blob" aria-hidden="true">
+                <Image
+                  src="/brand/symbole/symbol-teeglas.svg"
+                  alt=""
+                  width={180}
+                  height={180}
+                  unoptimized
+                  className="h-[80px] w-[80px] object-contain lg:h-[180px] lg:w-[180px]"
+                />
+              </span>
+            </div>
+            <p className="mt-4 lg:mt-6">
+              <Link href="/kontakt?weg=teilnehmen">Zum Kontaktformular</Link>
+            </p>
+          </aside>
+          <div>
+            <div className="border-t border-[color:var(--color-line)]">
+              {FAQ.map(({ frage, antwort }) => (
+                <details
+                  key={frage}
+                  className="group border-b border-[color:var(--color-line)]"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-[color:var(--color-ink)] [&::-webkit-details-marker]:hidden">
+                    {frage}
+                    <span
+                      aria-hidden="true"
+                      className="faq-toggle"
+                    />
+                  </summary>
+                  <div className="pb-5 leading-relaxed text-[color:var(--color-ink-soft)]">
+                    {typeof antwort === "string" ? <p>{antwort}</p> : antwort}
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

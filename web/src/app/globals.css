@@ -129,6 +129,21 @@
   line-height: 0.95;
 }
 
+.section-lead {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  color: #c75548;
+  font-style: italic;
+}
+
+.section-lead::before {
+  flex: 0 0 3px;
+  min-height: 1.5em;
+  background: #e27368;
+  content: "";
+}
+
 /* Skript-Akzent für Claim-/Subtitle-Zeilen („Lernen durch Begegnung“). */
 .script-claim {
   font-family: var(--font-sans);
@@ -329,8 +344,8 @@
 
 .core-symbol-blob {
   display: grid;
-  width: 5.25rem;
-  height: 5.25rem;
+  width: 220px;
+  height: 220px;
   place-items: center;
   border-radius: 54% 46% 62% 38% / 43% 58% 42% 57%;
 }
@@ -338,6 +353,24 @@
 .core-symbol-blob--lilac { background: var(--color-lavender-soft); }
 .core-symbol-blob--orange { background: var(--color-orange-soft); }
 .core-symbol-blob--turquoise { background: var(--color-sage-soft); }
+
+.faq-tea-blob {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  flex: 0 0 96px;
+  place-items: center;
+  border-radius: 54% 46% 62% 38% / 43% 58% 42% 57%;
+  background: color-mix(in srgb, #f0b166 48%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .faq-tea-blob {
+    width: 220px;
+    height: 220px;
+    flex-basis: 220px;
+  }
+}
 
 .faq-toggle {
   position: relative;

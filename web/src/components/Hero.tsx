@@ -12,17 +12,18 @@ type Props = {
   lead?: ReactNode;
   ctas?: Array<{ href: string; label: string; variant?: "primary" | "secondary" | "ghost" | "subtle" }>;
   textLink?: { href: string; label: string };
+  logo?: { src: string; alt: string };
   image?: { src: string; alt: string };
   centered?: boolean;
 };
 
-export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image, centered = false }: Props) {
+export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, logo, image, centered = false }: Props) {
   return (
     <section
       aria-labelledby="hero-titel"
       className="relative overflow-hidden border-b border-[color:var(--color-line)]/70 bg-[color:var(--color-bg)]"
     >
-      {!centered ? (
+      {!centered && !logo ? (
         <>
           <div
             aria-hidden="true"
@@ -51,8 +52,9 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image, cente
         padding="lg"
         className={cn(
           "relative py-20 md:py-28 lg:py-32",
+          logo && "py-12 md:py-16 lg:py-20",
           centered && "flex flex-col items-center",
-          image && !centered && "grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
+          image && !centered && !logo && "grid items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]"
         )}
       >
         <div className={cn("w-full max-w-3xl", centered && "max-w-[42.5rem] text-center")}>
@@ -65,9 +67,28 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image, cente
               {eyebrow}
             </p>
           ) : null}
+          {logo ? (
+            <div
+              data-home-hero-logo
+              className="mb-7 w-full max-w-[520px]"
+            >
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={520}
+                height={112}
+                priority
+                unoptimized
+                className="h-auto w-full"
+              />
+            </div>
+          ) : null}
           <h1
             id="hero-titel"
-            className="display-title text-[2.5rem] sm:text-5xl md:text-[4.2rem] lg:text-[5rem] text-[color:var(--color-ink)]"
+            className={cn(
+              "display-title text-[2.5rem] sm:text-5xl md:text-[4.2rem] lg:text-[5rem] text-[color:var(--color-ink)]",
+              logo && "sr-only"
+            )}
           >
             {titel}
           </h1>
@@ -113,17 +134,21 @@ export function Hero({ eyebrow, titel, claim, lead, ctas, textLink, image, cente
           <div
             className={cn(
               "relative w-full",
-              centered ? "mt-10 max-w-none md:mt-12" : "mx-auto max-w-xl md:mx-0"
+              logo
+                ? "mt-10 max-w-none md:mt-12"
+                : centered
+                ? "mt-10 max-w-none md:mt-12"
+                : "mx-auto max-w-xl md:mx-0"
             )}
           >
             <Image
               src={image.src}
               alt={image.alt}
-              width={centered ? 1568 : 680}
-              height={centered ? 493 : 700}
+              width={logo || centered ? 1568 : 680}
+              height={logo || centered ? 493 : 700}
               priority
               unoptimized
-              className="h-auto w-full rounded-[2rem] object-contain"
+              className={cn("h-auto w-full object-contain", !logo && "rounded-[2rem]")}
             />
           </div>
         ) : null}

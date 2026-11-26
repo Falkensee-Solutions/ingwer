@@ -142,8 +142,30 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [showHeaderLogo, setShowHeaderLogo] = useState(pathname !== "/");
+  const isHomePage = pathname === "/";
 
   const allNavItems = [...MAIN_NAV, ...SECONDARY_NAV];
+
+  useEffect(() => {
+    if (!isHomePage) {
+      setShowHeaderLogo(true);
+      return;
+    }
+
+    setShowHeaderLogo(false);
+    const heroLogo = document.querySelector<HTMLElement>("[data-home-hero-logo]");
+    if (!heroLogo) {
+      setShowHeaderLogo(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowHeaderLogo(!entry.isIntersecting);
+    });
+    observer.observe(heroLogo);
+    return () => observer.disconnect();
+  }, [isHomePage]);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -167,6 +189,8 @@ export function Header() {
         {/* Logo */}
         <Link
           href="/"
+          aria-hidden={isHomePage && !showHeaderLogo}
+          tabIndex={isHomePage && !showHeaderLogo ? -1 : undefined}
           className="group flex shrink-0 items-center text-[color:var(--color-ink)] no-underline"
         >
           <Image
@@ -176,7 +200,10 @@ export function Header() {
             height={51}
             priority
             unoptimized
-            className="h-auto w-40 sm:w-52 lg:w-60"
+            className={cn(
+              "h-auto w-40 transition-opacity duration-300 ease-in-out sm:w-52 lg:w-60",
+              isHomePage && !showHeaderLogo && "opacity-0"
+            )}
           />
         </Link>
 

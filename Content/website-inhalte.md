@@ -230,13 +230,13 @@ Zeilen mit `[folgt]` werden NICHT angezeigt.
   - Institution: Forum Dialog e.V.
 
 **Projektmitarbeitende**
-- Johannes Buskühl
+- Johannes B.
   - Funktion: Katholischer Mitarbeiter
   - Institution: Forum Dialog e.V.
-- Malte Apmann
+- Malte A.
   - Funktion: Evangelischer Mitarbeiter
   - Institution: Forum Dialog e.V.
-- Semiha Cambudak
+- Semiha C.
   - Funktion: Muslimische Mitarbeiterin
   - Institution: Forum Dialog e.V.
 
